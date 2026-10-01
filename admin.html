@@ -232,6 +232,7 @@
             <button type="button" class="tab-btn" data-tab="hero">Portada</button>
             <button type="button" class="tab-btn" data-tab="season">Temporada 🎄🎃</button>
             <button type="button" class="tab-btn" data-tab="mapPoints">Puntos del mapa</button>
+            <button type="button" class="tab-btn" data-tab="dossier">Dossier</button>
         </div>
 
         <div class="tab-panel" id="tab-blog">
@@ -614,6 +615,28 @@
                 <div id="mapPointsList"><p class="empty-note">Cargando...</p></div>
             </div>
         </div>
+
+        <!-- ===================== DOSSIER TAB ===================== -->
+        <div class="tab-panel hidden" id="tab-dossier">
+            <div class="panel">
+                <h2>Dossier descargable</h2>
+                <p style="color:var(--ink-soft);font-size:.85rem;margin-bottom:20px;">
+                    Es el PDF que se abre automáticamente al entrar en <code>globalcrewtcp.com/dossier</code>
+                    (se abre directamente en el visor de PDF del navegador). Si subes uno nuevo, sustituye
+                    al anterior — no hace falta borrar nada a mano.
+                </p>
+                <div id="dossierCurrent" style="margin-bottom:22px;"><p class="empty-note">Cargando...</p></div>
+                <div class="field">
+                    <label for="dossierFile">Subir nuevo PDF</label>
+                    <input type="file" id="dossierFile" accept="application/pdf,.pdf">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" id="dossierSaveBtn" style="width:auto;">Subir dossier</button>
+                    <button type="button" class="btn btn-danger hidden" id="dossierDeleteBtn">Quitar dossier</button>
+                    <p class="msg" id="dossierMsg"></p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -934,6 +957,7 @@
     let heroLoaded = false;
     let seasonLoaded = false;
     let mapPointsLoaded = false;
+    let dossierLoaded = false;
     document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
@@ -947,6 +971,7 @@
             if (btn.dataset.tab === 'hero' && !heroLoaded) { heroLoaded = true; loadHero(); }
             if (btn.dataset.tab === 'season' && !seasonLoaded) { seasonLoaded = true; loadSeason(); }
             if (btn.dataset.tab === 'mapPoints' && !mapPointsLoaded) { mapPointsLoaded = true; loadMapPoints(); loadAirlines(); }
+            if (btn.dataset.tab === 'dossier' && !dossierLoaded) { dossierLoaded = true; loadDossier(); }
         });
     });
 
@@ -1897,6 +1922,111 @@
             alert('No hay conexión con el servidor.');
         }
     }
+
+    // ===================== DOSSIER =====================
+    const dossierFileInput = document.getElementById('dossierFile');
+    const dossierCurrent = document.getElementById('dossierCurrent');
+    const dossierSaveBtn = document.getElementById('dossierSaveBtn');
+    const dossierDeleteBtn = document.getElementById('dossierDeleteBtn');
+    const dossierMsg = document.getElementById('dossierMsg');
+    let dossierPendingBase64 = null;
+    let dossierPendingFilename = null;
+
+    dossierFileInput.addEventListener('change', () => {
+        const file = dossierFileInput.files[0];
+        if (!file) return;
+        if (file.type !== 'application/pdf') {
+            dossierMsg.textContent = 'Tiene que ser un archivo PDF.';
+            dossierMsg.className = 'msg error';
+            dossierFileInput.value = '';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            dossierPendingBase64 = reader.result.split(',')[1];
+            dossierPendingFilename = file.name;
+            dossierMsg.textContent = `Listo para subir: ${file.name}`;
+            dossierMsg.className = 'msg';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    async function loadDossier() {
+        dossierCurrent.innerHTML = '<p class="empty-note">Cargando...</p>';
+        try {
+            const res = await fetch('/api/dossier?info=1');
+            const data = await res.json();
+            if (data.file) {
+                dossierCurrent.innerHTML = `
+                    <div class="post-row">
+                        <div style="width:48px;height:48px;border-radius:8px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem;">📄</div>
+                        <div class="post-info">
+                            <h3>${data.file.name}</h3>
+                            <div class="post-meta">Subido el ${new Date(data.file.uploadedAt).toLocaleDateString('es-ES')} · <a href="/dossier" target="_blank" rel="noopener">Ver PDF ↗</a></div>
+                        </div>
+                    </div>
+                `;
+                dossierDeleteBtn.classList.remove('hidden');
+            } else {
+                dossierCurrent.innerHTML = '<p class="empty-note">Todavía no hay ningún dossier subido. La URL /dossier mostrará un aviso hasta que subas uno.</p>';
+                dossierDeleteBtn.classList.add('hidden');
+            }
+        } catch {
+            dossierCurrent.innerHTML = '<p class="empty-note">No se ha podido cargar el estado del dossier.</p>';
+        }
+    }
+
+    dossierSaveBtn.addEventListener('click', async () => {
+        if (!dossierPendingBase64) {
+            dossierMsg.textContent = 'Elige primero un archivo PDF.';
+            dossierMsg.className = 'msg error';
+            return;
+        }
+        dossierMsg.textContent = 'Subiendo...';
+        dossierMsg.className = 'msg';
+        dossierSaveBtn.disabled = true;
+        try {
+            const res = await fetch('/api/dossier', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pdfBase64: dossierPendingBase64, filename: dossierPendingFilename }),
+            });
+            const data = await res.json();
+            if (res.ok) {
+                dossierMsg.textContent = '¡Dossier actualizado!';
+                dossierMsg.className = 'msg ok';
+                dossierPendingBase64 = null;
+                dossierPendingFilename = null;
+                dossierFileInput.value = '';
+                loadDossier();
+            } else if (res.status === 401) {
+                dossierMsg.textContent = 'Tu sesión ha caducado. Recarga la página e inicia sesión de nuevo.';
+                dossierMsg.className = 'msg error';
+            } else {
+                dossierMsg.textContent = data.error || 'No se ha podido subir el dossier.';
+                dossierMsg.className = 'msg error';
+            }
+        } catch {
+            dossierMsg.textContent = 'No hay conexión con el servidor.';
+            dossierMsg.className = 'msg error';
+        } finally {
+            dossierSaveBtn.disabled = false;
+        }
+    });
+
+    dossierDeleteBtn.addEventListener('click', async () => {
+        if (!confirm('¿Seguro que quieres quitar el dossier actual? La URL /dossier dejará de mostrar un PDF hasta que subas otro.')) return;
+        try {
+            const res = await fetch('/api/dossier', { method: 'DELETE' });
+            if (res.ok) {
+                loadDossier();
+            } else {
+                alert('No se ha podido quitar el dossier.');
+            }
+        } catch {
+            alert('No hay conexión con el servidor.');
+        }
+    });
 
     checkSession();
 </script>
