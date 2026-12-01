@@ -457,6 +457,15 @@
                     Este es el texto que se ve en la franja de arriba del todo de la web y en la tarjeta de embarque.
                     Puedes usar <code>*así*</code> (con asteriscos) para resaltar una parte, por ejemplo si quieres avisar de plazas limitadas.
                 </p>
+                <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:8px;">ASÍ SE VERÁ EN LA WEB</div>
+                <div style="background:linear-gradient(90deg,#4A4643,#750C1B 60%,#4A4643);color:#F7F1EC;border-radius:10px;padding:10px 16px;text-align:center;font-family:var(--ff-mono);font-size:.76rem;margin-bottom:12px;">
+                    ✈ PRÓXIMO CURSO: <b id="coursePrevBanner" style="font-family:var(--ff-display);color:#D6D2CD;">—</b> — plazas limitadas, reserva ya la tuya
+                </div>
+                <div style="background:linear-gradient(110deg,#3D0910,#750C1B 70%,#9C2A3A);color:#F7F1EC;border-radius:16px;padding:20px 22px;margin-bottom:26px;">
+                    <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;opacity:.75;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-right:8px;"></span>PRÓXIMA CONVOCATORIA</div>
+                    <div id="coursePrevCard" style="font-family:var(--ff-display);font-weight:700;font-size:1.6rem;margin:6px 0 2px;">—</div>
+                    <div style="font-size:.85rem;opacity:.72;">Esta tarjeta aparece sobre los cursos; la franja de arriba, en toda la web.</div>
+                </div>
                 <form id="courseForm">
                     <div class="field">
                         <label for="courseTextEs">Texto en español</label>
@@ -1312,6 +1321,14 @@
     const courseFormMsg = document.getElementById('courseFormMsg');
     const courseSaveBtn = document.getElementById('courseSaveBtn');
 
+    function renderCoursePreview() {
+        const raw = document.getElementById('courseTextEs').value || '—';
+        const html = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<u>$1</u>');
+        document.getElementById('coursePrevBanner').innerHTML = html;
+        document.getElementById('coursePrevCard').innerHTML = html;
+    }
+    document.getElementById('courseTextEs').addEventListener('input', renderCoursePreview);
+
     async function loadCourse() {
         try {
             const [resEs, resEn] = await Promise.all([
@@ -1322,6 +1339,7 @@
             const dataEn = await resEn.json();
             document.getElementById('courseTextEs').value = dataEs.text || '';
             document.getElementById('courseTextEn').value = dataEn.text || '';
+            renderCoursePreview();
         } catch {
             courseFormMsg.textContent = 'No se ha podido cargar el texto actual.';
             courseFormMsg.className = 'msg error';
