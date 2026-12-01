@@ -1,186 +1,186 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin · Blog Global Crew</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
-<style>
-    :root{
-        --navy-950:#3D0910;--navy-800:#750C1B;--steel:#8C8783;--steel-light:#D6D2CD;
-        --cream:#F7F1EC;--sky:#EFEBE8;--coral:#E4572E;--ink:#241E1C;--ink-soft:#6E6763;
-        --line:rgba(43,38,36,0.14);--ff-display:'Space Grotesk',sans-serif;--ff-body:'Inter',sans-serif;
-        --ff-mono:'IBM Plex Mono',monospace;--radius-lg:18px;--radius-md:12px;--ease:cubic-bezier(.22,.9,.32,1);
-    }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:var(--ff-body);color:var(--ink);background:var(--sky);min-height:100vh;}
-    a{color:inherit;}
-    .wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
-    h1,h2{font-family:var(--ff-display);color:var(--navy-950);}
-    .hidden{display:none !important;}
-
-    /* ---- login ---- */
-    #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy-950);padding:24px;}
-    .login-card{background:#fff;border-radius:var(--radius-lg);padding:44px 36px;max-width:380px;width:100%;}
-    .login-card h1{font-size:1.4rem;margin-bottom:6px;}
-    .login-card p{color:var(--ink-soft);font-size:.88rem;margin-bottom:26px;}
-    .field{margin-bottom:16px;}
-    .field label{display:block;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px;}
-    .field input,.field select,.field textarea{
-        width:100%;font-family:var(--ff-body);font-size:.95rem;color:var(--ink);border:1px solid var(--line);
-        border-radius:10px;padding:11px 13px;background:var(--cream);
-    }
-    .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--steel);}
-    .btn{
-        display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--ff-display);
-        font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:100px;cursor:pointer;transition:transform .25s,background .25s;
-        border:none;
-    }
-    .btn-primary{background:var(--navy-950);color:#fff;width:100%;}
-    .btn-primary:hover{background:var(--navy-800);}
-    .btn-ghost{background:#fff;color:var(--navy-950);border:1px solid var(--line);}
-    .btn-ghost:hover{background:var(--sky);}
-    .btn-danger{background:#fff;color:#B3261E;border:1px solid rgba(179,38,30,.35);font-size:.78rem;padding:8px 14px;}
-    .btn-danger:hover{background:#FDECEC;}
-    .msg{margin-top:14px;font-family:var(--ff-mono);font-size:.78rem;min-height:1.2em;}
-    .msg.error{color:#B3261E;}
-    .msg.ok{color:#2E7D4F;}
-
-    /* ---- dashboard ---- */
-    #dashboard header{
-        display:flex;align-items:center;justify-content:space-between;background:var(--navy-950);
-        color:#fff;padding:20px 0;margin-bottom:0;
-    }
-    #dashboard header .wrap{display:flex;align-items:center;justify-content:space-between;padding:0 24px;max-width:960px;margin:0 auto;width:100%;}
-    #dashboard header h1{color:#fff;font-size:1.1rem;}
-    #dashboard header span{font-family:var(--ff-mono);font-size:.76rem;color:rgba(247,241,236,.7);}
-
-    .tabs{display:flex;gap:8px;margin:26px 0 22px;flex-wrap:wrap;}
-    .tab-btn{
-        font-family:var(--ff-mono);font-size:.8rem;color:var(--ink-soft);border:1px solid var(--line);
-        border-radius:100px;padding:9px 18px;background:#fff;cursor:pointer;transition:background .2s,color .2s;
-    }
-    .tab-btn:hover{background:var(--sky);}
-    .tab-btn.active{background:var(--navy-950);color:#fff;border-color:var(--navy-950);}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px;margin-bottom:28px;}
-    .panel h2{font-size:1.15rem;margin-bottom:20px;}
-    .form-row-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-    @media (max-width:640px){.form-row-two{grid-template-columns:1fr;}}
-    textarea{resize:vertical;min-height:90px;}
-    [id^="postBodyEditor"]{background:var(--cream);border:1px solid var(--line);border-radius:0 0 10px 10px;min-height:220px;font-family:var(--ff-body);font-size:.95rem;}
-    [id^="postBodyEditor"] .ql-editor{min-height:220px;}
-    .ql-toolbar.ql-snow{background:#fff;border:1px solid var(--line);border-radius:10px 10px 0 0;border-bottom:none;font-family:var(--ff-body);}
-    .ql-container.ql-snow{border:1px solid var(--line);border-radius:0 0 10px 10px;}
-    .lang-tabs{display:flex;gap:6px;margin:22px 0 18px;}
-    .lang-tab-btn{
-        font-family:var(--ff-display);font-weight:600;font-size:.85rem;color:var(--ink-soft);
-        border:1px solid var(--line);border-radius:100px;padding:8px 16px;background:var(--cream);
-        cursor:pointer;transition:background .2s,color .2s;
-    }
-    .lang-tab-btn.active{background:var(--navy-800);color:#fff;border-color:var(--navy-800);}
-    .img-preview{margin-top:10px;max-width:220px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
-    .img-preview img{width:100%;display:block;}
-    .form-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center;}
-
-    .post-row{
-        display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);
-    }
-    .post-row:last-child{border-bottom:none;}
-    .post-row img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:var(--sky);flex-shrink:0;}
-    .post-row .post-info{flex:1;min-width:0;}
-    .post-row h3{font-size:.95rem;font-family:var(--ff-display);color:var(--navy-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .post-row .post-meta{font-family:var(--ff-mono);font-size:.68rem;color:var(--ink-soft);margin-top:3px;}
-    .post-row .post-actions{display:flex;gap:8px;flex-shrink:0;}
-    .empty-note{color:var(--ink-soft);font-family:var(--ff-mono);font-size:.82rem;text-align:center;padding:20px 0;}
-
-    .seats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-    @media (max-width:900px){.seats-grid{grid-template-columns:repeat(2,1fr);}}
-    .seat-card{border:1px solid var(--line);border-radius:var(--radius-md);padding:14px;background:var(--cream);}
-    .seat-card-label{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
-    .seat-card-label b{color:var(--navy-950);font-size:.8rem;}
-    .seat-card-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
-    .seat-card-img img{width:100%;height:100%;object-fit:cover;}
-    .seat-card-img.empty svg{width:26px;height:26px;color:var(--steel);}
-    .seat-card input[type="text"]{
-        width:100%;font-size:.8rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
-        background:#fff;margin-bottom:8px;font-family:var(--ff-body);
-    }
-    .seat-card input[type="file"]{font-size:.72rem;width:100%;margin-bottom:8px;}
-    .seat-card-actions{display:flex;gap:6px;}
-    .seat-card-actions button{flex:1;font-size:.72rem;padding:7px 8px;}
-
-    .repeat-item{border:1px solid var(--line);border-radius:var(--radius-md);padding:18px;margin-bottom:16px;background:var(--cream);position:relative;}
-    .repeat-item-toolbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px;}
-    .repeat-item-toolbar button{
-        width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);
-        display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;
-    }
-    .repeat-item-toolbar button:hover{background:var(--sky);}
-    .repeat-item-toolbar .remove-btn{color:#B3261E;}
-    .lang-col-label{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.05em;color:var(--steel);margin:14px 0 8px;text-transform:uppercase;}
-    .lang-col-label:first-child{margin-top:0;}
-    .team-photo-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;}
-    .team-photo-preview{width:70px;height:70px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);flex-shrink:0;}
-    .team-photo-preview img{width:100%;height:100%;object-fit:cover;}
-
-    .season-options{display:flex;gap:14px;flex-wrap:wrap;}
-    .season-option{
-        flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;gap:8px;
-        padding:24px 16px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--cream);
-        cursor:pointer;transition:border-color .2s,background .2s,transform .2s;font-family:var(--ff-display);font-weight:600;
-    }
-    .season-option:hover{transform:translateY(-2px);}
-    .season-option.active{border-color:var(--navy-950);background:#fff;box-shadow:0 8px 20px -12px rgba(43,38,36,.25);}
-    .season-emoji{font-size:2.2rem;}
-
-    /* ===================== MOBILE ===================== */
-    @media (max-width:640px){
-        .wrap{padding:24px 16px 60px;}
-        .login-card{padding:32px 22px;max-width:100%;}
-
-        #dashboard header .wrap{
-            flex-direction:column;align-items:flex-start;gap:10px;padding:16px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Blog Global Crew</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+    <style>
+        :root{
+            --navy-950:#3D0910;--navy-800:#750C1B;--steel:#8C8783;--steel-light:#D6D2CD;
+            --cream:#F7F1EC;--sky:#EFEBE8;--coral:#E4572E;--ink:#241E1C;--ink-soft:#6E6763;
+            --line:rgba(43,38,36,0.14);--ff-display:'Space Grotesk',sans-serif;--ff-body:'Inter',sans-serif;
+            --ff-mono:'IBM Plex Mono',monospace;--radius-lg:18px;--radius-md:12px;--ease:cubic-bezier(.22,.9,.32,1);
         }
-        #dashboard header h1{font-size:1rem;}
-        #dashboard header span{font-size:.7rem;line-height:1.4;}
-        #dashboard header > .wrap > div{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
-        #dashboard header > .wrap > div #whoami{flex:1 0 100%;}
-        #dashboard header > .wrap > div a,
-        #dashboard header > .wrap > div button{flex:1;text-align:center;}
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:var(--ff-body);color:var(--ink);background:var(--sky);min-height:100vh;}
+        a{color:inherit;}
+        .wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+        h1,h2{font-family:var(--ff-display);color:var(--navy-950);}
+        .hidden{display:none !important;}
 
-        .tabs{gap:6px;}
-        .tab-btn{padding:8px 13px;font-size:.74rem;}
+        /* ---- login ---- */
+        #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy-950);padding:24px;}
+        .login-card{background:#fff;border-radius:var(--radius-lg);padding:44px 36px;max-width:380px;width:100%;}
+        .login-card h1{font-size:1.4rem;margin-bottom:6px;}
+        .login-card p{color:var(--ink-soft);font-size:.88rem;margin-bottom:26px;}
+        .field{margin-bottom:16px;}
+        .field label{display:block;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px;}
+        .field input,.field select,.field textarea{
+            width:100%;font-family:var(--ff-body);font-size:.95rem;color:var(--ink);border:1px solid var(--line);
+            border-radius:10px;padding:11px 13px;background:var(--cream);
+        }
+        .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--steel);}
+        .btn{
+            display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--ff-display);
+            font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:100px;cursor:pointer;transition:transform .25s,background .25s;
+            border:none;
+        }
+        .btn-primary{background:var(--navy-950);color:#fff;width:100%;}
+        .btn-primary:hover{background:var(--navy-800);}
+        .btn-ghost{background:#fff;color:var(--navy-950);border:1px solid var(--line);}
+        .btn-ghost:hover{background:var(--sky);}
+        .btn-danger{background:#fff;color:#B3261E;border:1px solid rgba(179,38,30,.35);font-size:.78rem;padding:8px 14px;}
+        .btn-danger:hover{background:#FDECEC;}
+        .msg{margin-top:14px;font-family:var(--ff-mono);font-size:.78rem;min-height:1.2em;}
+        .msg.error{color:#B3261E;}
+        .msg.ok{color:#2E7D4F;}
 
-        .panel{padding:20px 16px;border-radius:14px;}
-        .panel h2{font-size:1.02rem;}
+        /* ---- dashboard ---- */
+        #dashboard header{
+            display:flex;align-items:center;justify-content:space-between;background:var(--navy-950);
+            color:#fff;padding:20px 0;margin-bottom:0;
+        }
+        #dashboard header .wrap{display:flex;align-items:center;justify-content:space-between;padding:0 24px;max-width:960px;margin:0 auto;width:100%;}
+        #dashboard header h1{color:#fff;font-size:1.1rem;}
+        #dashboard header span{font-family:var(--ff-mono);font-size:.76rem;color:rgba(247,241,236,.7);}
 
-        /* the "Editar"/"Borrar" buttons no longer overlap the text — they
-           drop to their own full-width row below the item's info instead */
-        .post-row{flex-wrap:wrap;gap:10px 12px;padding:12px 0;}
-        .post-row img{width:52px;height:40px;}
-        .post-row h3{white-space:normal;}
-        .post-row .post-actions{flex:1 0 100%;order:3;margin-top:2px;}
-        .post-row .post-actions button{flex:1;}
+        .tabs{display:flex;gap:8px;margin:26px 0 22px;flex-wrap:wrap;}
+        .tab-btn{
+            font-family:var(--ff-mono);font-size:.8rem;color:var(--ink-soft);border:1px solid var(--line);
+            border-radius:100px;padding:9px 18px;background:#fff;cursor:pointer;transition:background .2s,color .2s;
+        }
+        .tab-btn:hover{background:var(--sky);}
+        .tab-btn.active{background:var(--navy-950);color:#fff;border-color:var(--navy-950);}
+        .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px;margin-bottom:28px;}
+        .panel h2{font-size:1.15rem;margin-bottom:20px;}
+        .form-row-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        @media (max-width:640px){.form-row-two{grid-template-columns:1fr;}}
+        textarea{resize:vertical;min-height:90px;}
+        [id^="postBodyEditor"]{background:var(--cream);border:1px solid var(--line);border-radius:0 0 10px 10px;min-height:220px;font-family:var(--ff-body);font-size:.95rem;}
+        [id^="postBodyEditor"] .ql-editor{min-height:220px;}
+        .ql-toolbar.ql-snow{background:#fff;border:1px solid var(--line);border-radius:10px 10px 0 0;border-bottom:none;font-family:var(--ff-body);}
+        .ql-container.ql-snow{border:1px solid var(--line);border-radius:0 0 10px 10px;}
+        .lang-tabs{display:flex;gap:6px;margin:22px 0 18px;}
+        .lang-tab-btn{
+            font-family:var(--ff-display);font-weight:600;font-size:.85rem;color:var(--ink-soft);
+            border:1px solid var(--line);border-radius:100px;padding:8px 16px;background:var(--cream);
+            cursor:pointer;transition:background .2s,color .2s;
+        }
+        .lang-tab-btn.active{background:var(--navy-800);color:#fff;border-color:var(--navy-800);}
+        .img-preview{margin-top:10px;max-width:220px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+        .img-preview img{width:100%;display:block;}
+        .form-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center;}
 
-        .seats-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
-        .seat-card{padding:10px;}
+        .post-row{
+            display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);
+        }
+        .post-row:last-child{border-bottom:none;}
+        .post-row img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:var(--sky);flex-shrink:0;}
+        .post-row .post-info{flex:1;min-width:0;}
+        .post-row h3{font-size:.95rem;font-family:var(--ff-display);color:var(--navy-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .post-row .post-meta{font-family:var(--ff-mono);font-size:.68rem;color:var(--ink-soft);margin-top:3px;}
+        .post-row .post-actions{display:flex;gap:8px;flex-shrink:0;}
+        .empty-note{color:var(--ink-soft);font-family:var(--ff-mono);font-size:.82rem;text-align:center;padding:20px 0;}
 
-        .repeat-item{padding:14px;}
-        .repeat-item-toolbar button{width:34px;height:34px;font-size:.9rem;}
+        .seats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+        @media (max-width:900px){.seats-grid{grid-template-columns:repeat(2,1fr);}}
+        .seat-card{border:1px solid var(--line);border-radius:var(--radius-md);padding:14px;background:var(--cream);}
+        .seat-card-label{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+        .seat-card-label b{color:var(--navy-950);font-size:.8rem;}
+        .seat-card-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+        .seat-card-img img{width:100%;height:100%;object-fit:cover;}
+        .seat-card-img.empty svg{width:26px;height:26px;color:var(--steel);}
+        .seat-card input[type="text"]{
+            width:100%;font-size:.8rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+            background:#fff;margin-bottom:8px;font-family:var(--ff-body);
+        }
+        .seat-card input[type="file"]{font-size:.72rem;width:100%;margin-bottom:8px;}
+        .seat-card-actions{display:flex;gap:6px;}
+        .seat-card-actions button{flex:1;font-size:.72rem;padding:7px 8px;}
 
-        .team-photo-row{flex-wrap:wrap;}
-        .team-photo-row > div{min-width:0;flex:1 1 160px;}
+        .repeat-item{border:1px solid var(--line);border-radius:var(--radius-md);padding:18px;margin-bottom:16px;background:var(--cream);position:relative;}
+        .repeat-item-toolbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px;}
+        .repeat-item-toolbar button{
+            width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);
+            display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;
+        }
+        .repeat-item-toolbar button:hover{background:var(--sky);}
+        .repeat-item-toolbar .remove-btn{color:#B3261E;}
+        .lang-col-label{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.05em;color:var(--steel);margin:14px 0 8px;text-transform:uppercase;}
+        .lang-col-label:first-child{margin-top:0;}
+        .team-photo-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;}
+        .team-photo-preview{width:70px;height:70px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);flex-shrink:0;}
+        .team-photo-preview img{width:100%;height:100%;object-fit:cover;}
 
-        .form-actions{gap:10px;}
-        .form-actions button{flex:1 1 auto;}
-        .form-actions .msg{flex:1 0 100%;}
-    }
-</style>
+        .season-options{display:flex;gap:14px;flex-wrap:wrap;}
+        .season-option{
+            flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;gap:8px;
+            padding:24px 16px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--cream);
+            cursor:pointer;transition:border-color .2s,background .2s,transform .2s;font-family:var(--ff-display);font-weight:600;
+        }
+        .season-option:hover{transform:translateY(-2px);}
+        .season-option.active{border-color:var(--navy-950);background:#fff;box-shadow:0 8px 20px -12px rgba(43,38,36,.25);}
+        .season-emoji{font-size:2.2rem;}
+
+        /* ===================== MOBILE ===================== */
+        @media (max-width:640px){
+            .wrap{padding:24px 16px 60px;}
+            .login-card{padding:32px 22px;max-width:100%;}
+
+            #dashboard header .wrap{
+                flex-direction:column;align-items:flex-start;gap:10px;padding:16px;
+            }
+            #dashboard header h1{font-size:1rem;}
+            #dashboard header span{font-size:.7rem;line-height:1.4;}
+            #dashboard header > .wrap > div{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+            #dashboard header > .wrap > div #whoami{flex:1 0 100%;}
+            #dashboard header > .wrap > div a,
+            #dashboard header > .wrap > div button{flex:1;text-align:center;}
+
+            .tabs{gap:6px;}
+            .tab-btn{padding:8px 13px;font-size:.74rem;}
+
+            .panel{padding:20px 16px;border-radius:14px;}
+            .panel h2{font-size:1.02rem;}
+
+            /* the "Editar"/"Borrar" buttons no longer overlap the text — they
+               drop to their own full-width row below the item's info instead */
+            .post-row{flex-wrap:wrap;gap:10px 12px;padding:12px 0;}
+            .post-row img{width:52px;height:40px;}
+            .post-row h3{white-space:normal;}
+            .post-row .post-actions{flex:1 0 100%;order:3;margin-top:2px;}
+            .post-row .post-actions button{flex:1;}
+
+            .seats-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+            .seat-card{padding:10px;}
+
+            .repeat-item{padding:14px;}
+            .repeat-item-toolbar button{width:34px;height:34px;font-size:.9rem;}
+
+            .team-photo-row{flex-wrap:wrap;}
+            .team-photo-row > div{min-width:0;flex:1 1 160px;}
+
+            .form-actions{gap:10px;}
+            .form-actions button{flex:1 1 auto;}
+            .form-actions .msg{flex:1 0 100%;}
+        }
+    </style>
 </head>
 <body>
 
@@ -236,138 +236,138 @@
         </div>
 
         <div class="tab-panel" id="tab-blog">
-        <div class="panel">
-            <h2 id="formTitle">Nuevo artículo</h2>
-            <form id="postForm">
-                <input type="hidden" id="postSlug">
-                <div class="field">
-                    <label for="postCategory">Categoría</label>
-                    <select id="postCategory">
-                        <option value="noticias">Noticias</option>
-                        <option value="vida">Vida del TCP</option>
-                        <option value="curso">Curso TCP</option>
-                        <option value="curiosidades">Curiosidades</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="postPublishedAt">Fecha y hora de publicación</label>
-                    <input type="datetime-local" id="postPublishedAt">
-                    <p style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);margin-top:6px;">
-                        Déjalo en el momento actual para publicarlo ya. Pon una fecha/hora futura para programarlo — no se verá en la web pública hasta entonces.
-                    </p>
-                </div>
-
-                <div class="lang-tabs">
-                    <button type="button" class="lang-tab-btn active" data-langtab="es">Español</button>
-                    <button type="button" class="lang-tab-btn" data-langtab="en">English <span style="opacity:.6;font-weight:400;">(opcional)</span></button>
-                </div>
-
-                <div class="lang-tab-panel" id="langtab-es">
+            <div class="panel">
+                <h2 id="formTitle">Nuevo artículo</h2>
+                <form id="postForm">
+                    <input type="hidden" id="postSlug">
                     <div class="field">
-                        <label for="postTitleEs">Titular (español)</label>
-                        <input type="text" id="postTitleEs" placeholder="Ej: Nueva convocatoria: ya puedes reservar tu plaza" required>
+                        <label for="postCategory">Categoría</label>
+                        <select id="postCategory">
+                            <option value="noticias">Noticias</option>
+                            <option value="vida">Vida del TCP</option>
+                            <option value="curso">Curso TCP</option>
+                            <option value="curiosidades">Curiosidades</option>
+                        </select>
                     </div>
                     <div class="field">
-                        <label for="postTextEs">Extracto (lo que se ve en la tarjeta)</label>
-                        <textarea id="postTextEs" placeholder="Un párrafo corto, el que se ve en la tarjeta del blog." required></textarea>
+                        <label for="postPublishedAt">Fecha y hora de publicación</label>
+                        <input type="datetime-local" id="postPublishedAt">
+                        <p style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);margin-top:6px;">
+                            Déjalo en el momento actual para publicarlo ya. Pon una fecha/hora futura para programarlo — no se verá en la web pública hasta entonces.
+                        </p>
                     </div>
-                    <div class="field">
-                        <label>Contenido completo (lo que se ve al abrir el artículo — opcional)</label>
-                        <div id="postBodyToolbarEs">
+
+                    <div class="lang-tabs">
+                        <button type="button" class="lang-tab-btn active" data-langtab="es">Español</button>
+                        <button type="button" class="lang-tab-btn" data-langtab="en">English <span style="opacity:.6;font-weight:400;">(opcional)</span></button>
+                    </div>
+
+                    <div class="lang-tab-panel" id="langtab-es">
+                        <div class="field">
+                            <label for="postTitleEs">Titular (español)</label>
+                            <input type="text" id="postTitleEs" placeholder="Ej: Nueva convocatoria: ya puedes reservar tu plaza" required>
+                        </div>
+                        <div class="field">
+                            <label for="postTextEs">Extracto (lo que se ve en la tarjeta)</label>
+                            <textarea id="postTextEs" placeholder="Un párrafo corto, el que se ve en la tarjeta del blog." required></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Contenido completo (lo que se ve al abrir el artículo — opcional)</label>
+                            <div id="postBodyToolbarEs">
                             <span class="ql-formats">
                                 <button class="ql-bold"></button>
                                 <button class="ql-italic"></button>
                                 <button class="ql-underline"></button>
                             </span>
-                            <span class="ql-formats">
+                                <span class="ql-formats">
                                 <select class="ql-header">
                                     <option value="2">Título</option>
                                     <option value="3">Subtítulo</option>
                                     <option selected></option>
                                 </select>
                             </span>
-                            <span class="ql-formats">
+                                <span class="ql-formats">
                                 <button class="ql-list" value="ordered"></button>
                                 <button class="ql-list" value="bullet"></button>
                                 <button class="ql-blockquote"></button>
                             </span>
-                            <span class="ql-formats">
+                                <span class="ql-formats">
                                 <button class="ql-link"></button>
                                 <button class="ql-clean"></button>
                             </span>
+                            </div>
+                            <div id="postBodyEditorEs"></div>
+                            <p style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);margin-top:8px;">
+                                Si lo dejas vacío, al abrir el artículo se mostrará solo el extracto de arriba.
+                            </p>
                         </div>
-                        <div id="postBodyEditorEs"></div>
-                        <p style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);margin-top:8px;">
-                            Si lo dejas vacío, al abrir el artículo se mostrará solo el extracto de arriba.
-                        </p>
                     </div>
-                </div>
 
-                <div class="lang-tab-panel hidden" id="langtab-en">
-                    <div class="field">
-                        <label for="postTitleEn">Titular (inglés)</label>
-                        <input type="text" id="postTitleEn" placeholder="E.g. New intake: reserve your seat now">
-                    </div>
-                    <div class="field">
-                        <label for="postTextEn">Extracto (inglés)</label>
-                        <textarea id="postTextEn" placeholder="A short paragraph, shown on the blog card."></textarea>
-                    </div>
-                    <div class="field">
-                        <label>Contenido completo (inglés — opcional)</label>
-                        <div id="postBodyToolbarEn">
+                    <div class="lang-tab-panel hidden" id="langtab-en">
+                        <div class="field">
+                            <label for="postTitleEn">Titular (inglés)</label>
+                            <input type="text" id="postTitleEn" placeholder="E.g. New intake: reserve your seat now">
+                        </div>
+                        <div class="field">
+                            <label for="postTextEn">Extracto (inglés)</label>
+                            <textarea id="postTextEn" placeholder="A short paragraph, shown on the blog card."></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Contenido completo (inglés — opcional)</label>
+                            <div id="postBodyToolbarEn">
                             <span class="ql-formats">
                                 <button class="ql-bold"></button>
                                 <button class="ql-italic"></button>
                                 <button class="ql-underline"></button>
                             </span>
-                            <span class="ql-formats">
+                                <span class="ql-formats">
                                 <select class="ql-header">
                                     <option value="2">Heading</option>
                                     <option value="3">Subheading</option>
                                     <option selected></option>
                                 </select>
                             </span>
-                            <span class="ql-formats">
+                                <span class="ql-formats">
                                 <button class="ql-list" value="ordered"></button>
                                 <button class="ql-list" value="bullet"></button>
                                 <button class="ql-blockquote"></button>
                             </span>
-                            <span class="ql-formats">
+                                <span class="ql-formats">
                                 <button class="ql-link"></button>
                                 <button class="ql-clean"></button>
                             </span>
+                            </div>
+                            <div id="postBodyEditorEn"></div>
+                            <p style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);margin-top:8px;">
+                                Si lo dejas en blanco, esa entrada se mostrará en español también cuando alguien la vea en inglés.
+                            </p>
                         </div>
-                        <div id="postBodyEditorEn"></div>
-                        <p style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);margin-top:8px;">
-                            Si lo dejas en blanco, esa entrada se mostrará en español también cuando alguien la vea en inglés.
-                        </p>
                     </div>
-                </div>
 
-                <div class="field">
-                    <label for="postImage">Foto</label>
-                    <input type="file" id="postImage" accept="image/*">
-                    <div class="img-preview hidden" id="imgPreviewWrap"><img id="imgPreview" src="" alt=""></div>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary" id="saveBtn" style="width:auto;">Publicar</button>
-                    <button type="button" class="btn btn-ghost hidden" id="cancelEditBtn">Cancelar edición</button>
-                    <p class="msg" id="formMsg"></p>
-                </div>
-            </form>
-        </div>
-
-        <div class="panel">
-            <h2>Artículos publicados</h2>
-            <div style="margin-bottom:16px;">
-                <label style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);display:block;margin-bottom:6px;">Vista previa en:</label>
-                <select id="listLangFilter" style="font-family:var(--ff-mono);font-size:.8rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--cream);">
-                    <option value="es">Español</option>
-                    <option value="en">English</option>
-                </select>
+                    <div class="field">
+                        <label for="postImage">Foto</label>
+                        <input type="file" id="postImage" accept="image/*">
+                        <div class="img-preview hidden" id="imgPreviewWrap"><img id="imgPreview" src="" alt=""></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="saveBtn" style="width:auto;">Publicar</button>
+                        <button type="button" class="btn btn-ghost hidden" id="cancelEditBtn">Cancelar edición</button>
+                        <p class="msg" id="formMsg"></p>
+                    </div>
+                </form>
             </div>
-            <div id="postList"><p class="empty-note">Cargando...</p></div>
-        </div>
+
+            <div class="panel">
+                <h2>Artículos publicados</h2>
+                <div style="margin-bottom:16px;">
+                    <label style="font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);display:block;margin-bottom:6px;">Vista previa en:</label>
+                    <select id="listLangFilter" style="font-family:var(--ff-mono);font-size:.8rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--cream);">
+                        <option value="es">Español</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <div id="postList"><p class="empty-note">Cargando...</p></div>
+            </div>
         </div>
 
         <!-- ===================== ALUMNI TAB ===================== -->
@@ -459,7 +459,7 @@
                 </p>
                 <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:8px;">ASÍ SE VERÁ EN LA WEB</div>
                 <div style="background:linear-gradient(90deg,#4A4643,#750C1B 60%,#4A4643);color:#F7F1EC;border-radius:10px;padding:10px 16px;text-align:center;font-family:var(--ff-mono);font-size:.76rem;margin-bottom:12px;">
-                    ✈ PRÓXIMO CURSO: <b id="coursePrevBanner" style="font-family:var(--ff-display);color:#D6D2CD;">—</b> — plazas limitadas, reserva ya la tuya
+                    ✈ PRÓXIMO CURSO: <b id="coursePrevBanner" style="font-family:var(--ff-display);color:#D6D2CD;">—</b>
                 </div>
                 <div style="background:linear-gradient(110deg,#3D0910,#750C1B 70%,#9C2A3A);color:#F7F1EC;border-radius:16px;padding:20px 22px;margin-bottom:26px;">
                     <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;opacity:.75;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-right:8px;"></span>PRÓXIMA CONVOCATORIA</div>
@@ -1323,7 +1323,7 @@
 
     function renderCoursePreview() {
         const raw = document.getElementById('courseTextEs').value || '—';
-        const html = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<u>$1</u>');
+        const html = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<u>$1</u>');
         document.getElementById('coursePrevBanner').innerHTML = html;
         document.getElementById('coursePrevCard').innerHTML = html;
     }
@@ -1432,8 +1432,8 @@
                 <div class="seat-card-label"><b>${s.id}</b></div>
                 <div class="seat-card-img ${s.image ? '' : 'empty'}" id="seatImgWrap-${s.id}">
                     ${s.image
-                        ? `<img id="seatImg-${s.id}" src="${s.image}" alt="">`
-                        : `<svg viewBox="0 0 24 24" fill="none"><path d="M3 8C3 6.9 3.9 6 5 6H19C20.1 6 21 6.9 21 8V15C21 16.1 20.1 17 19 17H16.5C15.8 17 15.2 16.6 14.9 16L14 14.3C13.6 13.5 12.4 13.5 12 14.3L11.1 16C10.8 16.6 10.2 17 9.5 17H5C3.9 17 3 16.1 3 15V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
+            ? `<img id="seatImg-${s.id}" src="${s.image}" alt="">`
+            : `<svg viewBox="0 0 24 24" fill="none"><path d="M3 8C3 6.9 3.9 6 5 6H19C20.1 6 21 6.9 21 8V15C21 16.1 20.1 17 19 17H16.5C15.8 17 15.2 16.6 14.9 16L14 14.3C13.6 13.5 12.4 13.5 12 14.3L11.1 16C10.8 16.6 10.2 17 9.5 17H5C3.9 17 3 16.1 3 15V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
                 </div>
                 <input type="text" id="seatCaption-${s.id}" placeholder="Descripción corta" value="${(s.caption || '').replace(/"/g, '&quot;')}">
                 <input type="file" accept="image/*" id="seatFile-${s.id}">

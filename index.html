@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Google tag (gtag.js) — only actually loads after cookie consent, see cookie-consent.js logic below -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.__gaMeasurementId = 'G-FKESVCLZ3G';
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Crew Valencia · Escuela de Tripulantes de Cabina</title>
@@ -114,6 +120,15 @@
             font-family:var(--ff-display);font-weight:700;letter-spacing:.06em;color:var(--steel-light);
         }
         .announce-bar svg{width:15px;height:15px;color:var(--steel-light);transform:rotate(90deg);flex-shrink:0;}
+        .hl-flash{
+            display:inline-block;background:var(--coral);color:var(--navy-950);
+            padding:1px 9px;border-radius:6px;font-weight:700;
+            animation:hlPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes hlPulse{
+            0%,100%{box-shadow:0 0 0 0 rgba(228,87,46,.55);}
+            50%{box-shadow:0 0 0 6px rgba(228,87,46,0);}
+        }
         .announce-close{
             position:absolute;right:14px;top:50%;transform:translateY(-50%);
             width:24px;height:24px;border-radius:50%;color:rgba(247,241,236,.7);
@@ -129,6 +144,7 @@
             .announce-bar a{font-size:.68rem;gap:6px;}
         }
 
+
         /* ===================== NEXT COURSE CALLOUT (in courses section) ===================== */
         .next-course{
             position:relative;overflow:hidden;margin:0 0 40px;padding:28px 32px;border-radius:20px;
@@ -136,33 +152,16 @@
             color:var(--cream);display:flex;align-items:center;gap:24px;flex-wrap:wrap;
             box-shadow:0 22px 44px -22px rgba(61,9,16,.55);
         }
-        .next-course::after{
-            content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
-            border:1px dashed rgba(247,241,236,.22);pointer-events:none;
-        }
-        .next-course-icon{
-            width:52px;height:52px;border-radius:50%;background:rgba(247,241,236,.12);
-            display:flex;align-items:center;justify-content:center;flex-shrink:0;
-        }
+        .next-course::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px dashed rgba(247,241,236,.22);pointer-events:none;}
+        .next-course-icon{width:52px;height:52px;border-radius:50%;background:rgba(247,241,236,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
         .next-course-icon svg{width:24px;height:24px;color:var(--steel-light);transform:rotate(90deg);}
         .next-course-body{flex:1;min-width:220px;position:relative;z-index:1;}
-        .next-course-label{
-            display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-mono);font-size:.72rem;
-            letter-spacing:.1em;color:rgba(247,241,236,.75);
-        }
+        .next-course-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.1em;color:rgba(247,241,236,.75);}
         .next-course-label i{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:ncPulse 1.8s infinite;}
         @keyframes ncPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6);}100%{box-shadow:0 0 0 10px rgba(74,222,128,0);}}
-        .next-course-date{
-            font-family:var(--ff-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.4rem);
-            line-height:1.1;margin:6px 0 4px;letter-spacing:.01em;
-        }
-        .next-course-date b{color:var(--steel-light);}
+        .next-course-date{font-family:var(--ff-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.1;margin:6px 0 4px;letter-spacing:.01em;}
         .next-course-sub{font-size:.9rem;color:rgba(247,241,236,.72);}
-        .next-course-cta{
-            position:relative;z-index:1;background:var(--cream);color:var(--navy-950);
-            font-family:var(--ff-display);font-weight:600;font-size:.92rem;padding:13px 24px;border-radius:100px;
-            transition:transform .25s var(--ease);white-space:nowrap;
-        }
+        .next-course-cta{position:relative;z-index:1;background:var(--cream);color:var(--navy-950);font-family:var(--ff-display);font-weight:600;font-size:.92rem;padding:13px 24px;border-radius:100px;transition:transform .25s var(--ease);white-space:nowrap;}
         .next-course-cta:hover{transform:translateY(-2px);}
         @media (max-width:640px){.next-course{padding:22px 20px;}.next-course-cta{width:100%;text-align:center;}}
 
@@ -176,6 +175,12 @@
             padding:14px 32px;background:rgba(61,9,16,.88);backdrop-filter:blur(10px);
             box-shadow:0 8px 30px -14px rgba(0,0,0,.5);
         }
+        /* While the mobile menu is open, the nav needs to sit ABOVE it (z-index
+           160 > mobile-menu's 150) purely so the burger button stays clickable
+           to close it again — but the logo has nothing to do showing through
+           on top of the open menu, so it's hidden for as long as it's open. */
+        .nav.menu-open{z-index:160;}
+        .nav.menu-open .logo{opacity:0;pointer-events:none;}
         .logo{display:flex;align-items:center;gap:10px;color:var(--cream);}
         .logo svg{width:30px;height:30px;color:var(--steel);flex-shrink:0;}
         .logo img{flex-shrink:0;}
@@ -184,7 +189,7 @@
         }
         .logo-mark img{width:100%;height:100%;object-fit:cover;display:block;}
         .logo-text{font-family:var(--ff-display);font-weight:700;font-size:1.15rem;letter-spacing:.02em;line-height:1;}
-        .logo-text span{display:block;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.18em;color:var(--steel);font-weight:500;margin-top:3px;}
+        .logo-text span{display:block;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.18em;color:var(--steel);font-weight:500;margin-top:3px;white-space:nowrap;}
         .nav-links{display:flex;align-items:center;gap:34px;}
         .nav-links a{color:rgba(247,244,236,.82);font-size:.92rem;font-weight:500;position:relative;padding:4px 0;}
         .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--steel);transition:width .3s var(--ease);}
@@ -216,8 +221,16 @@
             background:linear-gradient(180deg,#3D0910 0%,#750C1B 45%,#A8324A 78%,#8C2A3F 100%);
             overflow:hidden;padding-top:calc(110px + var(--announce-h));transition:padding-top .3s var(--ease);
         }
-        .hero::before{ /* stars/dust */
+        .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+        .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+        .hero-bg::after{
             content:'';position:absolute;inset:0;
+            background:
+                    linear-gradient(90deg,rgba(11,3,5,.78) 0%,rgba(11,3,5,.55) 32%,rgba(11,3,5,.15) 60%,transparent 78%),
+                    linear-gradient(180deg,rgba(61,9,16,.62) 0%,rgba(61,9,16,.4) 32%,rgba(23,6,10,.5) 60%,rgba(11,3,5,.88) 100%);
+        }
+        .hero::before{ /* stars/dust */
+            content:'';position:absolute;inset:0;z-index:1;
             background-image:radial-gradient(1px 1px at 20% 20%, rgba(255,255,255,.5) 0, transparent 60%),
             radial-gradient(1px 1px at 75% 15%, rgba(255,255,255,.4) 0, transparent 60%),
             radial-gradient(1.5px 1.5px at 60% 35%, rgba(255,255,255,.3) 0, transparent 60%),
@@ -256,16 +269,19 @@
         .hero-content{position:relative;z-index:2;width:100%;}
         .hero .wrap{display:grid;grid-template-columns:1fr;gap:20px;}
         .hero h1{
-            color:var(--cream);font-size:clamp(2.6rem,6.2vw,4.6rem);
-            max-width:900px;font-weight:700;
+            color:var(--cream);font-size:clamp(1.9rem,7vw,4.4rem);
+            max-width:900px;font-weight:700;text-shadow:0 4px 24px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.7);
+            white-space:nowrap;
+        }
+        @media (max-width:640px){
+            .hero h1{white-space:normal;}
         }
         .hero h1 em{
-            font-style:normal;color:var(--steel-light);
-            background:linear-gradient(90deg,var(--steel-light),var(--steel));
-            -webkit-background-clip:text;background-clip:text;color:transparent;
+            font-style:normal;color:var(--coral);
         }
         .hero p.lede{
-            color:rgba(247,244,236,.78);font-size:1.15rem;max-width:520px;margin-top:22px;
+            color:rgba(247,244,236,.95);font-size:1.15rem;max-width:520px;margin-top:22px;
+            text-shadow:0 2px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.7);
         }
         .vr-badge{
             position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:18px;max-width:560px;
@@ -398,11 +414,27 @@
         .stat-num{font-family:var(--ff-display);font-size:2.6rem;font-weight:700;color:var(--navy-800);}
         .stat-num span{color:var(--steel);}
         .stat-label{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase;margin-top:8px;}
-        .stats-tagline{
-            text-align:center;margin-top:38px;font-family:var(--ff-mono);font-size:.8rem;
-            letter-spacing:.04em;color:var(--navy-800);
+        .stats-tagline-banner{
+            display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+            max-width:640px;margin:38px auto 0;padding:14px 26px;border-radius:100px;
+            background:var(--navy-950);color:#fff;text-align:center;
+            box-shadow:0 16px 32px -16px rgba(61,9,16,.5);
         }
-        .stats-tagline svg{color:var(--steel);}
+        .stats-tagline-banner svg{width:19px;height:19px;color:var(--coral);flex-shrink:0;transform:rotate(90deg);}
+        .stats-tagline-banner span{font-family:var(--ff-display);font-weight:600;font-size:.88rem;letter-spacing:.01em;}
+        .stats-vr-note{
+            text-align:center;margin-top:14px;font-family:var(--ff-mono);font-size:.7rem;
+            letter-spacing:.02em;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;gap:7px;
+        }
+        .stats-vr-note svg{width:14px;height:14px;color:var(--steel);flex-shrink:0;}
+        .stats-vr-note .stats-vr-tag{
+            font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.06em;color:var(--coral);
+            text-transform:uppercase;background:rgba(228,87,46,.12);padding:2px 7px;border-radius:100px;
+        }
+        @media (max-width:560px){
+            .stats-tagline-banner{padding:12px 18px;gap:8px;}
+            .stats-tagline-banner span{font-size:.8rem;}
+        }
 
         /* ===================== COURSES — boarding pass cards ===================== */
         .courses{background:var(--cream);padding:60px 0 100px;}
@@ -438,6 +470,8 @@
         .pass-tear::after{right:-9px;}
         .pass-duration{font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);}
         .pass-duration b{display:block;font-family:var(--ff-display);font-size:1rem;color:var(--navy-950);}
+        .pass-price{font-family:var(--ff-mono);font-size:.72rem;color:var(--ink-soft);text-align:center;}
+        .pass-price b{display:block;font-family:var(--ff-display);font-weight:700;font-size:1.25rem;color:var(--navy-950);}
         .pass-link{font-family:var(--ff-display);font-weight:600;font-size:.85rem;color:var(--navy-800);display:flex;align-items:center;gap:6px;}
         .pass-link svg{width:15px;height:15px;color:var(--steel);transition:transform .35s var(--ease);transform:rotate(90deg);}
         .pass:hover .pass-link svg{transform:rotate(90deg) translateY(-6px);}
@@ -453,9 +487,33 @@
         .pass-featured .pass-tear::before,.pass-featured .pass-tear::after{background:var(--cream);}
         .pass-featured .pass-duration{color:rgba(255,255,255,.75);}
         .pass-featured .pass-duration b{color:#fff;}
+        .pass-featured .pass-price{color:rgba(255,255,255,.75);}
+        .pass-featured .pass-price b{color:#fff;}
         .pass-featured .pass-link{color:#fff;}
         .pass-featured .pass-link svg{color:#9FDCE8;}
         .pass-featured:hover{box-shadow:0 30px 60px -22px rgba(0,117,140,.55);}
+
+        /* Red course card (TCP normal) — same brand red as the logo */
+        .pass-red{background:var(--navy-950);border-color:var(--navy-950);}
+        .pass-red .pass-code{color:var(--coral);}
+        .pass-red .pass-main h3{color:#fff;}
+        .pass-red .pass-main p{color:rgba(255,255,255,.82);}
+        .pass-red .pass-list li{color:#fff;}
+        .pass-red .pass-list li::before{background:var(--coral);}
+        .pass-red .pass-tear{background:rgba(0,0,0,.18);border-top:1px dashed rgba(255,255,255,.25);}
+        .pass-red .pass-tear::before,.pass-red .pass-tear::after{background:var(--cream);}
+        .pass-red .pass-duration{color:rgba(255,255,255,.75);}
+        .pass-red .pass-duration b{color:#fff;}
+        .pass-red .pass-price{color:rgba(255,255,255,.75);}
+        .pass-red .pass-price b{color:var(--coral);}
+        .pass-red .pass-link{color:#fff;}
+        .pass-red .pass-link svg{color:var(--coral);}
+        .pass-red:hover{box-shadow:0 30px 60px -22px rgba(61,9,16,.55);}
+        @media (max-width:400px){
+            .pass-tear{padding:16px 16px;gap:8px;}
+            .pass-price b,.pass-duration b{font-size:.95rem;}
+        }
+
 
         /* ===================== GALLERY / VIDEO + ALUMNI CAROUSEL ===================== */
         .gallery{background:var(--navy-950);padding:100px 0;color:var(--cream);position:relative;overflow:hidden;}
@@ -469,8 +527,8 @@
         }
         .video-embed{
             position:relative;border-radius:var(--radius-lg);overflow:hidden;
-            width:100%;min-width:0;aspect-ratio:16/9;background:#000;border:1px solid var(--line-light);
-            cursor:pointer;align-self:start;
+            width:100%;min-width:0;background:#000;border:1px solid var(--line-light);
+            cursor:pointer;
         }
         .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
         .video-embed .video-thumb{
@@ -525,6 +583,93 @@
         .airline-plane-badge{width:56px;height:56px;border-radius:50%;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);}
         .airline-plane-badge svg{width:24px;height:24px;color:#fff;transform:rotate(90deg);}
         .alumni-nav{display:flex;align-items:center;justify-content:space-between;margin-top:22px;}
+
+        /* ===================== SEAT MAP GALLERY ===================== */
+        .seatmap-gallery{margin-top:30px;}
+        .seatmap-head{display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+        .seatmap-head svg{width:14px;height:14px;color:var(--steel-light);transform:rotate(90deg);flex-shrink:0;}
+        .seatmap-head span{
+            font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.08em;color:var(--steel-light);
+            text-transform:uppercase;
+        }
+        .seatmap-cabin{
+            position:relative;background:linear-gradient(180deg,#EFEBE8,#E3DCD6);
+            border-radius:56px 56px 20px 20px;padding:46px 22px 30px;
+            box-shadow:0 30px 60px -28px rgba(0,0,0,.5);
+        }
+        .seatmap-nose{
+            position:absolute;top:16px;left:50%;transform:translateX(-50%);
+            display:flex;align-items:center;gap:6px;font-family:var(--ff-mono);font-size:.6rem;
+            letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;white-space:nowrap;
+        }
+        .seatmap-nose svg{width:11px;height:11px;transform:rotate(-90deg);flex-shrink:0;}
+        .seatmap-rows{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+        .seatmap-row{display:flex;align-items:center;justify-content:center;gap:12px;}
+        .seatmap-rownum{width:18px;flex-shrink:0;text-align:center;font-family:var(--ff-mono);font-size:.66rem;color:var(--ink-soft);}
+        .seatmap-block{display:flex;gap:10px;}
+        .seatmap-aisle{width:24px;flex-shrink:0;position:relative;align-self:stretch;}
+        .seatmap-aisle::before{
+            content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--line);transform:translateX(-50%);
+        }
+        .seat{
+            position:relative;width:76px;height:76px;border-radius:16px 16px 6px 6px;overflow:hidden;
+            border:none;padding:0;cursor:pointer;background:#ccc;flex-shrink:0;
+            box-shadow:0 6px 14px -8px rgba(43,38,36,.35);transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+        }
+        .seat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease);}
+        .seat:hover img{transform:scale(1.08);}
+        .seat:hover,.seat:focus-visible{transform:translateY(-4px);box-shadow:0 16px 26px -10px rgba(43,38,36,.45),0 0 0 3px var(--coral);outline:none;}
+        .seat-id{
+            position:absolute;bottom:5px;right:5px;background:rgba(36,30,28,.68);color:#fff;
+            font-family:var(--ff-mono);font-size:.56rem;letter-spacing:.03em;padding:2px 6px;border-radius:4px;
+        }
+        .seat-empty{
+            background:repeating-linear-gradient(45deg,rgba(140,135,131,.15),rgba(140,135,131,.15) 6px,transparent 6px,transparent 12px);
+            border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;cursor:default;box-shadow:none;
+        }
+        .seat-empty:hover{transform:none;box-shadow:none;}
+        .seat-empty svg{width:20px;height:20px;color:var(--steel);}
+        .seatmap-tail{margin-top:22px;text-align:center;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;}
+        @media (max-width:560px){
+            .seat{width:58px;height:58px;border-radius:12px 12px 4px 4px;}
+            .seatmap-cabin{padding:40px 12px 24px;border-radius:40px 40px 16px 16px;}
+            .seatmap-row{gap:7px;}
+            .seatmap-block{gap:6px;}
+            .seatmap-aisle{width:16px;}
+            .seat-id{font-size:.5rem;padding:1px 4px;bottom:3px;right:3px;}
+        }
+
+        .seatmap-lightbox{
+            position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+            background:rgba(8,3,5,.92);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);padding:24px;
+        }
+        .seatmap-lightbox.open{opacity:1;pointer-events:auto;}
+        .seatmap-lightbox-stage{position:relative;max-width:560px;width:100%;text-align:center;}
+        .seatmap-lightbox-stage img{width:100%;border-radius:var(--radius-md);display:block;max-height:66vh;object-fit:cover;}
+        .seatmap-lightbox-info{margin-top:16px;display:flex;flex-direction:column;gap:4px;color:#fff;}
+        .seatmap-lightbox-seat{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.1em;color:var(--coral);text-transform:uppercase;}
+        .seatmap-lightbox-cap{font-family:var(--ff-display);font-weight:600;font-size:1.1rem;}
+        .seatmap-lightbox-close{
+            position:absolute;top:-56px;right:0;width:40px;height:40px;border-radius:50%;
+            background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;
+        }
+        .seatmap-lightbox-close svg{width:16px;height:16px;}
+        .seatmap-lightbox-close:hover{background:rgba(255,255,255,.2);}
+        .seatmap-lightbox-arrow{
+            position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+            background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;z-index:201;
+        }
+        .seatmap-lightbox-arrow svg{width:18px;height:18px;}
+        .seatmap-lightbox-arrow:hover{background:rgba(228,87,46,.85);}
+        .seatmap-lightbox-arrow.prev{left:20px;}
+        .seatmap-lightbox-arrow.next{right:20px;}
+        @media (max-width:560px){
+            .seatmap-lightbox-close{top:-48px;}
+            .seatmap-lightbox-arrow{width:36px;height:36px;}
+            .seatmap-lightbox-arrow.prev{left:6px;}
+            .seatmap-lightbox-arrow.next{right:6px;}
+        }
+
 
         /* ===================== ALUMNI GALLERY BUTTON + MODAL ===================== */
         .alumni-carousel{position:relative;}
@@ -644,13 +789,21 @@
         .wm-legend-text b{display:block;font-family:var(--ff-display);font-weight:600;font-size:.82rem;color:var(--cream);}
         .wm-legend-text span{color:rgba(247,241,236,.55);}
         @media (max-width:680px){
-            .world-map-legend{grid-template-columns:repeat(2,1fr);gap:12px 10px;}
+            .world-map-legend{
+                display:flex;overflow-x:auto;gap:16px;padding-bottom:10px;margin-top:18px;
+                scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+            }
+            .wm-legend-item{flex:0 0 auto;min-width:150px;}
             .wm-legend-dot{width:8px;height:8px;}
             .wm-legend-text{font-size:.68rem;}
             .wm-legend-text b{font-size:.76rem;}
         }
-        @media (max-width:360px){
-            .world-map-legend{grid-template-columns:1fr;}
+        .world-map-legend-hint{
+            display:none;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.04em;
+            color:rgba(247,241,236,.5);margin-top:14px;text-align:center;
+        }
+        @media (max-width:680px){
+            .world-map-legend-hint{display:block;}
         }
 
         .team{background:var(--cream);padding:100px 0;}
@@ -695,9 +848,10 @@
         .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch;}
         .contact-form{
             background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
-            padding:36px;display:flex;flex-direction:column;gap:18px;
+            padding:40px;display:flex;flex-direction:column;gap:26px;
         }
-        .form-row{display:flex;flex-direction:column;gap:7px;}
+        .form-row{display:flex;flex-direction:column;gap:10px;}
+        .form-row.form-row-grow{flex:1;min-height:0;}
         .form-row label{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
         .form-row input,.form-row select,.form-row textarea{
             font-family:var(--ff-body);font-size:.95rem;color:var(--ink);
@@ -707,8 +861,10 @@
         .form-row input:focus,.form-row select:focus,.form-row textarea:focus{
             outline:none;border-color:var(--steel);box-shadow:0 0 0 3px rgba(140,135,131,.2);
         }
-        .form-row textarea{resize:vertical;min-height:110px;}
-        .form-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+        .form-row textarea{resize:vertical;min-height:160px;}
+        .form-row-grow textarea{flex:1;min-height:160px;height:100%;}
+        .form-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+        .form-hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;}
         .form-submit{
             font-family:var(--ff-display);font-weight:600;font-size:.95rem;
             background:var(--navy-950);color:var(--cream);padding:15px 26px;border-radius:100px;
@@ -800,68 +956,70 @@
             padding-top:24px;border-top:1px solid var(--line);
         }
 
-        /* ===================== TESTIMONIALS ===================== */
-        .testimonials{background:var(--navy-950);color:var(--cream);padding:100px 0;position:relative;overflow:hidden;}
 
-        /* ===================== IN-FLIGHT ENTERTAINMENT FRAME ===================== */
-        .ife-frame{
-            position:relative;max-width:820px;margin:0 auto;border-radius:22px;
-            background:linear-gradient(160deg,#2A2A2C,#151516 60%,#0D0D0E);
-            border:1px solid rgba(255,255,255,.08);
-            box-shadow:0 30px 70px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
-            padding:14px 14px 16px;
+        /* ===================== BLOG ===================== */
+        .blog-section{background:var(--sky);padding:100px 0;}
+        .blog-filters{
+            display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:40px;
         }
-        .ife-topbar{display:flex;align-items:center;gap:10px;padding:6px 10px 14px;}
-        .ife-camera{width:6px;height:6px;border-radius:50%;background:#444;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);}
-        .ife-channel{
-            font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.1em;color:rgba(247,241,236,.45);
-            flex:1;text-align:center;
+        .blog-filter{
+            font-family:var(--ff-mono);font-size:.76rem;letter-spacing:.03em;color:var(--ink-soft);
+            border:1px solid var(--line);border-radius:100px;padding:9px 18px;background:#fff;
+            transition:background .2s,color .2s,border-color .2s;
         }
-        .ife-signal svg{width:12px;height:12px;color:rgba(247,241,236,.35);transform:rotate(90deg);}
-        .ife-screen{
-            background:radial-gradient(120% 100% at 50% 0%,#3D0910 0%,#26060B 65%,#160408 100%);
-            border-radius:8px;padding:52px 32px;min-height:200px;display:flex;align-items:center;
-            box-shadow:inset 0 0 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.4);
-            position:relative;overflow:hidden;
+        .blog-filter:hover{border-color:var(--steel);}
+        .blog-filter.active{background:var(--navy-950);color:#fff;border-color:var(--navy-950);}
+        .blog-grid{display:grid;grid-template-columns:minmax(0,480px);justify-content:center;gap:26px;}
+        .blog-card{
+            background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+            overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s;cursor:pointer;
         }
-        .ife-screen::before{ /* subtle scanline / glow */
-            content:'';position:absolute;inset:0;pointer-events:none;
-            background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%);
+        .blog-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(43,38,36,.25);}
+        .blog-card-img{aspect-ratio:16/10;overflow:hidden;background:#ddd;}
+        .blog-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+        .blog-card-tag{
+            margin:18px 22px 0;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.06em;
+            color:var(--coral);text-transform:uppercase;
         }
-        .ife-bottombar{display:flex;align-items:center;gap:14px;padding:16px 12px 4px;}
-        .ife-play{
-            width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);flex-shrink:0;
-            display:flex;align-items:center;justify-content:center;
+        .blog-card h3{
+            margin:8px 22px 0;font-family:var(--ff-display);font-weight:700;font-size:1.08rem;
+            color:var(--navy-950);line-height:1.3;
         }
-        .ife-play svg{width:11px;height:11px;color:rgba(247,241,236,.7);transform:rotate(90deg);}
-        .ife-scrub{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;}
-        .ife-scrub-fill{height:100%;width:0%;background:var(--steel-light);border-radius:3px;}
-        .ife-btn{
-            position:absolute;top:50%;width:34px;height:34px;border-radius:50%;transform:translateY(-50%);
-            background:linear-gradient(160deg,#333,#161616);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.4);
-            display:none;
+        .blog-card-excerpt{
+            margin:10px 22px 0;color:var(--ink-soft);font-size:.88rem;line-height:1.55;
+            display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
         }
-        .ife-btn-left{left:-50px;}
-        .ife-btn-right{right:-50px;}
+        .blog-card-more{margin:0 22px;overflow:hidden;}
+        .blog-card-more p{padding-top:10px;color:var(--ink-soft);font-size:.88rem;line-height:1.55;border-top:1px dashed var(--line);margin-top:14px;}
+        .blog-card-toggle{
+            display:flex;align-items:center;gap:6px;margin:16px 22px 22px;font-family:var(--ff-display);
+            font-weight:600;font-size:.85rem;color:var(--navy-800);
+        }
+        .blog-card-toggle svg{width:13px;height:13px;transform:rotate(90deg);transition:transform .3s var(--ease);}
+        .blog-card-toggle.open svg{transform:rotate(-90deg);}
+        @media (max-width:980px){
+            .blog-grid{grid-template-columns:minmax(0,480px);}
+        }
+        @media (max-width:640px){
+            .blog-grid{grid-template-columns:minmax(0,1fr);}
+            .blog-filters{gap:6px;}
+            .blog-filter{padding:8px 14px;font-size:.72rem;}
+        }
+        .blog-loading,.blog-empty{
+            grid-column:1/-1;text-align:center;padding:30px 20px;color:var(--ink-soft);
+            font-family:var(--ff-mono);font-size:.85rem;
+        }
 
-        .testi-track{position:relative;max-width:600px;margin:0 auto;min-height:150px;width:100%;}
-        .testi{
-            position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);
-            text-align:center;
+        /* ===================== SECTION "SHOW MORE" TOGGLE ===================== */
+        .section-more{display:flex;justify-content:center;margin-top:34px;}
+        .section-more-btn{
+            display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-display);font-weight:600;
+            font-size:.9rem;color:var(--navy-950);border:1px solid var(--line);border-radius:100px;
+            padding:12px 24px;background:#fff;transition:background .25s,transform .25s;
         }
-        .testi.active{opacity:1;transform:translateY(0);position:relative;}
-        .testi p{font-family:var(--ff-display);font-size:1.3rem;line-height:1.4;color:var(--cream);}
-        .testi .who{margin-top:18px;font-family:var(--ff-mono);font-size:.68rem;color:var(--steel-light);letter-spacing:.08em;}
-        .testi-dots{display:flex;gap:7px;flex-shrink:0;}
-        .testi-dots button{width:6px;height:6px;border-radius:50%;background:rgba(247,244,236,.25);}
-        .testi-dots button.active{background:var(--steel-light);width:16px;border-radius:4px;}
-        @media (min-width:900px){
-            .ife-btn{display:block;}
-        }
-        @media (max-width:560px){
-            .ife-screen{padding:38px 20px;min-height:220px;}
-            .testi p{font-size:1.1rem;}
-        }
+        .section-more-btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(43,38,36,.25);}
+        .section-more-btn svg{width:14px;height:14px;transform:rotate(90deg);transition:transform .3s var(--ease);}
+        .section-more-btn.open svg{transform:rotate(-90deg);}
 
         /* ===================== FAQ ===================== */
         .faq-section{background:var(--cream);padding:100px 0;}
@@ -870,17 +1028,21 @@
         .faq-question{
             width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
             padding:20px 24px;text-align:left;font-family:var(--ff-display);font-weight:600;
-            font-size:1rem;color:var(--navy-950);
+            font-size:1rem;color:var(--navy-950);cursor:pointer;list-style:none;
         }
+        .faq-question::-webkit-details-marker{display:none;}
+        .faq-question::marker{content:'';}
         .faq-icon{width:16px;height:16px;color:var(--steel);flex-shrink:0;transform:rotate(180deg);transition:transform .35s var(--ease);}
-        .faq-item.open .faq-icon{transform:rotate(0deg);}
-        .faq-answer{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);}
+        .faq-item[open] .faq-icon{transform:rotate(0deg);}
+        .faq-answer{overflow:hidden;}
         .faq-answer p{padding:0 24px 20px;color:var(--ink-soft);font-size:.94rem;line-height:1.6;}
+        @keyframes faqFadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+        .faq-item[open] .faq-answer{animation:faqFadeIn .25s var(--ease);}
 
         /* ===================== FOOTER ===================== */
         .site-footer{background:var(--navy-950);color:rgba(247,244,236,.75);padding:0 0 30px;border-top:1px solid var(--line-light);}
         .footer-photo{width:100%;max-height:420px;overflow:hidden;}
-        .footer-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+        .footer-photo img{width:100%;height:100%;object-fit:cover;object-position:center 75%;display:block;}
         .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding:56px 0 50px;}
         .footer-grid h4{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.1em;color:var(--steel);text-transform:uppercase;margin-bottom:18px;}
         .footer-grid ul{display:flex;flex-direction:column;gap:11px;}
@@ -905,9 +1067,11 @@
         @media (max-width:980px){
             .nav-links{display:none;}
             .burger{display:flex;}
+            .nav-cta > .lang-toggle{display:none;}
             .stats-grid{grid-template-columns:repeat(2,1fr);}
             .course-grid{grid-template-columns:1fr;}
             .slideshow{grid-template-columns:1fr;}
+            .video-embed{aspect-ratio:16/9;}
             .team-grid{grid-template-columns:repeat(2,1fr);}
             .footer-grid{grid-template-columns:1fr 1fr;}
             .accred-inner{flex-direction:column;align-items:flex-start;}
@@ -916,8 +1080,17 @@
         }
         @media (max-width:560px){
             .wrap{padding:0 20px;}
-            .hero-meta{gap:26px;}
-            .stats-grid{grid-template-columns:1fr;}
+            .nav{padding:16px 14px;}
+            .nav-cta{gap:14px;}
+            .nav-cta > a.btn{display:none;}
+            .logo{gap:8px;}
+            .logo-text{font-size:.92rem;}
+            .logo-text span{font-size:.48rem;letter-spacing:.07em;}
+            .stats{padding:50px 0 30px;}
+            .stats-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+            .stat-card{padding:16px 12px;}
+            .stat-num{font-size:1.7rem;}
+            .stat-label{font-size:.62rem;}
             .team-grid{grid-template-columns:1fr;}
             .footer-grid{grid-template-columns:1fr;}
             .route-label,.route-dest{display:none;}
@@ -928,6 +1101,94 @@
         }
         @media (prefers-reduced-motion:reduce){
             *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+        }
+        /* ===================== SEASON EFFECT (Christmas / Halloween) ===================== */
+        #seasonEffect{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden;}
+        .season-particle{
+            position:absolute;top:-8%;font-size:1.4rem;user-select:none;
+            animation-name:seasonFall;animation-timing-function:linear;animation-iteration-count:infinite;
+            opacity:.85;
+        }
+        @keyframes seasonFall{
+            0%{transform:translateY(0) translateX(0) rotate(0deg);}
+            50%{transform:translateY(55vh) translateX(20px) rotate(180deg);}
+            100%{transform:translateY(115vh) translateX(-10px) rotate(360deg);}
+        }
+        .season-corner{
+            position:fixed;font-size:2.6rem;opacity:.8;
+            filter:drop-shadow(0 3px 8px rgba(0,0,0,.2));user-select:none;
+        }
+        .season-corner-top-left{top:0;left:6px;}
+        .season-corner-top-right{top:0;right:6px;transform:scaleX(-1);}
+        .season-corner-bottom-left{bottom:6px;left:10px;font-size:3.4rem;}
+        .season-corner-bottom-right{bottom:0;right:10px;font-size:3rem;}
+        @media (max-width:640px){
+            .season-corner{font-size:1.9rem;}
+            .season-corner-bottom-left{font-size:2.4rem;}
+            .season-corner-bottom-right{font-size:2.1rem;}
+        }
+        @media (prefers-reduced-motion:reduce){
+            .season-particle{display:none;}
+        }
+        /* ===================== COOKIE CONSENT ===================== */
+        #cookieBanner{
+            position:fixed;left:0;right:0;bottom:0;z-index:400;
+            background:var(--navy-950);color:#fff;padding:22px 24px;
+            box-shadow:0 -12px 40px -12px rgba(0,0,0,.4);
+            transform:translateY(110%);transition:transform .4s var(--ease);
+        }
+        #cookieBanner.open{transform:translateY(0);}
+        .cookie-banner-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+        .cookie-banner-text{flex:1 1 320px;font-size:.86rem;line-height:1.55;color:rgba(247,241,236,.85);}
+        .cookie-banner-text a{color:var(--coral);text-decoration:underline;}
+        .cookie-banner-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:0 0 auto;}
+        .cookie-btn{
+            font-family:var(--ff-display);font-weight:600;font-size:.86rem;
+            padding:11px 20px;border-radius:100px;cursor:pointer;border:1px solid transparent;
+            transition:transform .2s,background .2s;white-space:nowrap;
+        }
+        .cookie-btn:hover{transform:translateY(-1px);}
+        .cookie-btn-reject{background:transparent;color:#fff;border-color:rgba(247,241,236,.4);}
+        .cookie-btn-reject:hover{background:rgba(247,241,236,.08);}
+        .cookie-btn-accept{background:var(--coral);color:#fff;}
+        .cookie-btn-accept:hover{background:#c94322;}
+        .cookie-btn-settings{background:transparent;color:rgba(247,241,236,.75);text-decoration:underline;padding:11px 4px;}
+
+        #cookieSettings{
+            position:fixed;inset:0;z-index:401;background:rgba(36,30,28,.7);
+            display:flex;align-items:center;justify-content:center;padding:20px;
+            opacity:0;pointer-events:none;transition:opacity .25s var(--ease);
+        }
+        #cookieSettings.open{opacity:1;pointer-events:auto;}
+        .cookie-settings-card{
+            background:#fff;border-radius:var(--radius-lg);max-width:520px;width:100%;
+            max-height:86vh;overflow-y:auto;padding:30px;color:var(--ink);
+        }
+        .cookie-settings-card h3{font-family:var(--ff-display);font-size:1.2rem;color:var(--navy-950);margin-bottom:10px;}
+        .cookie-settings-card p{font-size:.88rem;color:var(--ink-soft);line-height:1.55;margin-bottom:20px;}
+        .cookie-category{
+            display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+            padding:16px 0;border-top:1px solid var(--line);
+        }
+        .cookie-category-info h4{font-family:var(--ff-display);font-size:.92rem;color:var(--navy-950);margin-bottom:4px;}
+        .cookie-category-info p{font-size:.8rem;color:var(--ink-soft);margin:0;}
+        .cookie-switch{position:relative;width:42px;height:24px;flex-shrink:0;margin-top:2px;}
+        .cookie-switch input{opacity:0;width:0;height:0;}
+        .cookie-switch-track{
+            position:absolute;inset:0;background:var(--line);border-radius:100px;cursor:pointer;transition:background .2s;
+        }
+        .cookie-switch-track::before{
+            content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;
+            transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3);
+        }
+        .cookie-switch input:checked + .cookie-switch-track{background:var(--coral);}
+        .cookie-switch input:checked + .cookie-switch-track::before{transform:translateX(18px);}
+        .cookie-switch input:disabled + .cookie-switch-track{background:var(--steel);opacity:.6;cursor:not-allowed;}
+        .cookie-settings-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+        @media (max-width:640px){
+            .cookie-banner-inner{flex-direction:column;align-items:stretch;}
+            .cookie-banner-actions{justify-content:stretch;}
+            .cookie-btn{flex:1;text-align:center;}
         }
     </style>
     <script type="application/ld+json">
@@ -940,7 +1201,7 @@
             "url": "https://globalcrewtcp.com/",
             "logo": "https://globalcrewtcp.com/images/logo-nav.png",
             "telephone": "+34696186558",
-            "email": "info@globalcrewvalencia.com",
+            "email": "info@globalcrewtcp.com",
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Carrer de les Garrigues, 1, Puerta 1, Ciutat Vella",
@@ -957,8 +1218,8 @@
             "openingHoursSpecification": {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-                "opens": "09:00",
-                "closes": "18:00"
+                "opens": "08:30",
+                "closes": "16:30"
             },
             "hasOfferCatalog": {
                 "@type": "OfferCatalog",
@@ -986,7 +1247,7 @@
 <div class="announce-bar" id="announceBar">
     <a href="#contacto">
         <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-        <span><span data-i18n="announce.prefix">PRÓXIMO CURSO:</span> <strong id="nextCourseDate">SEPTIEMBRE 2026</strong> <span data-i18n="announce.suffix">— plazas limitadas, reserva ya la tuya</span></span>
+        <span><span data-i18n="announce.prefix">PRÓXIMO CURSO:</span> <strong id="nextCourseDate">SEPTIEMBRE 2026</strong></span>
     </a>
     <button type="button" class="announce-close" id="announceClose" aria-label="Cerrar aviso">✕</button>
 </div>
@@ -1009,6 +1270,7 @@
     <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5L14.8 9.1L22 9.7L16.5 14.3L18.2 21.3L12 17.4L5.8 21.3L7.5 14.3L2 9.7L9.2 9.1L12 2.5Z" fill="currentColor"/></symbol>
     <symbol id="icon-gallery" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5L9.5 17L19 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="icon-ig" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
     <symbol id="icon-li" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 10V17M7 7V7.01M11 17V10M11 13C11 11 13 10 14.5 10.8C15.5 11.3 16 12.2 16 13.3V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="icon-tt" viewBox="0 0 24 24" fill="none"><path d="M16 3C16.3 5.5 18 7.2 20.5 7.5V10.5C18.7 10.5 17.2 9.9 16 8.9V15.5C16 18.5 13.5 21 10.5 21C7.5 21 5 18.5 5 15.5C5 12.5 7.5 10 10.5 10C10.8 10 11.1 10 11.4 10.1V13.2C11.1 13.1 10.8 13 10.5 13C9.1 13 8 14.1 8 15.5C8 16.9 9.1 18 10.5 18C11.9 18 13 16.9 13 15.5V3H16Z" stroke="currentColor" stroke-width="1.2" fill="currentColor"/></symbol>
@@ -1025,6 +1287,7 @@
         <a href="#cursos" data-i18n="nav.courses">Cursos</a>
         <a href="#galeria" data-i18n="nav.school">La escuela</a>
         <a href="#equipo" data-i18n="nav.team">Instructores</a>
+        <a href="blog.html" data-i18n="nav.blog">Blog</a>
         <a href="test-cabin-crew.html" data-i18n="nav.quiz">Descubre tu perfil</a>
         <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
@@ -1043,6 +1306,7 @@
     <a href="#cursos" data-i18n="nav.courses">Cursos</a>
     <a href="#galeria" data-i18n="nav.school">La escuela</a>
     <a href="#equipo" data-i18n="nav.team">Instructores</a>
+    <a href="blog.html" data-i18n="nav.blog">Blog</a>
     <a href="test-cabin-crew.html" data-i18n="nav.quiz">Descubre tu perfil</a>
     <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     <button type="button" class="lang-toggle lang-toggle-mobile" id="langToggleMobile" aria-label="Cambiar idioma / Switch language">
@@ -1052,6 +1316,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
+    <div class="hero-bg"><img src="images/hero-crew-group.jpg" alt="Tripulantes de Global Crew Valencia"></div>
     <svg class="hero-plane" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
     <svg class="hero-contrail" viewBox="0 0 620 500" aria-hidden="true">
         <g class="hero-contrail-dots"><circle cx="36.9" cy="453.7" r="1.00" opacity="0.08"/> <circle cx="43.1" cy="466.3" r="1.00" opacity="0.08"/> <circle cx="45.0" cy="449.7" r="1.01" opacity="0.08"/> <circle cx="51.3" cy="462.2" r="1.01" opacity="0.08"/> <circle cx="53.1" cy="445.5" r="1.03" opacity="0.09"/> <circle cx="59.5" cy="458.0" r="1.03" opacity="0.09"/> <circle cx="61.3" cy="441.3" r="1.04" opacity="0.09"/> <circle cx="67.7" cy="453.8" r="1.04" opacity="0.09"/> <circle cx="69.5" cy="437.1" r="1.06" opacity="0.10"/> <circle cx="76.0" cy="449.5" r="1.06" opacity="0.10"/> <circle cx="77.7" cy="432.8" r="1.07" opacity="0.10"/> <circle cx="84.2" cy="445.1" r="1.07" opacity="0.10"/> <circle cx="85.9" cy="428.4" r="1.09" opacity="0.11"/> <circle cx="92.5" cy="440.7" r="1.09" opacity="0.11"/> <circle cx="94.2" cy="424.0" r="1.11" opacity="0.11"/> <circle cx="100.8" cy="436.3" r="1.11" opacity="0.11"/> <circle cx="102.5" cy="419.5" r="1.12" opacity="0.12"/> <circle cx="109.2" cy="431.8" r="1.12" opacity="0.12"/> <circle cx="110.8" cy="414.9" r="1.14" opacity="0.13"/> <circle cx="117.5" cy="427.2" r="1.14" opacity="0.13"/> <circle cx="119.1" cy="410.3" r="1.16" opacity="0.13"/> <circle cx="125.9" cy="422.6" r="1.16" opacity="0.13"/> <circle cx="127.5" cy="405.7" r="1.17" opacity="0.14"/> <circle cx="134.3" cy="417.9" r="1.17" opacity="0.14"/> <circle cx="135.8" cy="401.0" r="1.19" opacity="0.15"/> <circle cx="142.7" cy="413.1" r="1.19" opacity="0.15"/> <circle cx="144.2" cy="396.2" r="1.21" opacity="0.16"/> <circle cx="151.2" cy="408.3" r="1.21" opacity="0.16"/> <circle cx="152.7" cy="391.4" r="1.23" opacity="0.16"/> <circle cx="159.6" cy="403.5" r="1.23" opacity="0.16"/> <circle cx="161.1" cy="386.5" r="1.24" opacity="0.17"/> <circle cx="168.1" cy="398.6" r="1.24" opacity="0.17"/> <circle cx="169.6" cy="381.5" r="1.26" opacity="0.18"/> <circle cx="176.7" cy="393.6" r="1.26" opacity="0.18"/> <circle cx="178.1" cy="376.5" r="1.28" opacity="0.19"/> <circle cx="185.2" cy="388.6" r="1.28" opacity="0.19"/> <circle cx="186.6" cy="371.5" r="1.30" opacity="0.20"/> <circle cx="193.8" cy="383.5" r="1.30" opacity="0.20"/> <circle cx="195.1" cy="366.3" r="1.32" opacity="0.21"/> <circle cx="202.3" cy="378.3" r="1.32" opacity="0.21"/> <circle cx="203.7" cy="361.2" r="1.33" opacity="0.21"/> <circle cx="210.9" cy="373.1" r="1.33" opacity="0.21"/> <circle cx="212.3" cy="355.9" r="1.35" opacity="0.22"/> <circle cx="219.6" cy="367.9" r="1.35" opacity="0.22"/> <circle cx="220.9" cy="350.6" r="1.37" opacity="0.23"/> <circle cx="228.2" cy="362.6" r="1.37" opacity="0.23"/> <circle cx="229.5" cy="345.3" r="1.39" opacity="0.24"/> <circle cx="236.9" cy="357.2" r="1.39" opacity="0.24"/> <circle cx="238.2" cy="339.9" r="1.41" opacity="0.25"/> <circle cx="245.6" cy="351.8" r="1.41" opacity="0.25"/> <circle cx="246.8" cy="334.4" r="1.43" opacity="0.26"/> <circle cx="254.3" cy="346.3" r="1.43" opacity="0.26"/> <circle cx="255.5" cy="328.9" r="1.45" opacity="0.27"/> <circle cx="263.1" cy="340.7" r="1.45" opacity="0.27"/> <circle cx="264.3" cy="323.3" r="1.47" opacity="0.28"/> <circle cx="271.8" cy="335.1" r="1.47" opacity="0.28"/> <circle cx="273.0" cy="317.7" r="1.48" opacity="0.29"/> <circle cx="280.6" cy="329.5" r="1.48" opacity="0.29"/> <circle cx="281.8" cy="312.0" r="1.50" opacity="0.30"/> <circle cx="289.4" cy="323.7" r="1.50" opacity="0.30"/> <circle cx="290.6" cy="306.3" r="1.52" opacity="0.31"/> <circle cx="298.3" cy="318.0" r="1.52" opacity="0.31"/> <circle cx="299.4" cy="300.5" r="1.54" opacity="0.32"/> <circle cx="307.1" cy="312.1" r="1.54" opacity="0.32"/> <circle cx="308.2" cy="294.6" r="1.56" opacity="0.33"/> <circle cx="316.0" cy="306.2" r="1.56" opacity="0.33"/> <circle cx="317.1" cy="288.7" r="1.58" opacity="0.34"/> <circle cx="324.9" cy="300.3" r="1.58" opacity="0.34"/> <circle cx="326.0" cy="282.7" r="1.60" opacity="0.35"/> <circle cx="333.8" cy="294.3" r="1.60" opacity="0.35"/> <circle cx="334.9" cy="276.6" r="1.62" opacity="0.36"/> <circle cx="342.8" cy="288.2" r="1.62" opacity="0.36"/> <circle cx="343.8" cy="270.6" r="1.64" opacity="0.37"/> <circle cx="351.7" cy="282.1" r="1.64" opacity="0.37"/> <circle cx="352.8" cy="264.4" r="1.66" opacity="0.38"/> <circle cx="360.7" cy="275.9" r="1.66" opacity="0.38"/> <circle cx="361.8" cy="258.2" r="1.68" opacity="0.39"/> <circle cx="369.7" cy="269.7" r="1.68" opacity="0.39"/> <circle cx="370.8" cy="251.9" r="1.70" opacity="0.40"/> <circle cx="378.8" cy="263.4" r="1.70" opacity="0.40"/> <circle cx="379.8" cy="245.6" r="1.72" opacity="0.41"/> <circle cx="387.8" cy="257.1" r="1.72" opacity="0.41"/> <circle cx="388.8" cy="239.2" r="1.74" opacity="0.42"/> <circle cx="396.9" cy="250.6" r="1.74" opacity="0.42"/> <circle cx="397.9" cy="232.8" r="1.76" opacity="0.43"/> <circle cx="406.0" cy="244.2" r="1.76" opacity="0.43"/> <circle cx="407.0" cy="226.3" r="1.78" opacity="0.44"/> <circle cx="415.2" cy="237.7" r="1.78" opacity="0.44"/> <circle cx="416.1" cy="219.7" r="1.80" opacity="0.46"/> <circle cx="424.3" cy="231.1" r="1.80" opacity="0.46"/> <circle cx="425.3" cy="213.1" r="1.82" opacity="0.47"/> <circle cx="433.5" cy="224.4" r="1.82" opacity="0.47"/> <circle cx="434.4" cy="206.4" r="1.84" opacity="0.48"/> <circle cx="442.7" cy="217.7" r="1.84" opacity="0.48"/> <circle cx="443.6" cy="199.7" r="1.86" opacity="0.49"/> <circle cx="451.9" cy="211.0" r="1.86" opacity="0.49"/> <circle cx="452.8" cy="192.9" r="1.88" opacity="0.50"/> <circle cx="461.1" cy="204.2" r="1.88" opacity="0.50"/> <circle cx="462.1" cy="186.1" r="1.90" opacity="0.51"/> <circle cx="470.4" cy="197.3" r="1.90" opacity="0.51"/> <circle cx="471.3" cy="179.2" r="1.92" opacity="0.52"/> <circle cx="479.7" cy="190.4" r="1.92" opacity="0.52"/> <circle cx="480.6" cy="172.2" r="1.94" opacity="0.54"/> <circle cx="489.0" cy="183.4" r="1.94" opacity="0.54"/> <circle cx="489.9" cy="165.2" r="1.96" opacity="0.55"/> <circle cx="498.3" cy="176.4" r="1.96" opacity="0.55"/> <circle cx="499.2" cy="158.1" r="1.98" opacity="0.56"/> <circle cx="507.7" cy="169.3" r="1.98" opacity="0.56"/> <circle cx="508.6" cy="151.0" r="2.00" opacity="0.57"/> <circle cx="517.1" cy="162.1" r="2.00" opacity="0.57"/> <circle cx="518.0" cy="143.8" r="2.02" opacity="0.58"/> <circle cx="526.5" cy="154.9" r="2.02" opacity="0.58"/> <circle cx="527.3" cy="136.6" r="2.04" opacity="0.59"/> <circle cx="535.9" cy="147.7" r="2.04" opacity="0.59"/> <circle cx="536.8" cy="129.3" r="2.06" opacity="0.61"/> <circle cx="545.4" cy="140.3" r="2.06" opacity="0.61"/> <circle cx="546.2" cy="121.9" r="2.08" opacity="0.62"/> <circle cx="554.8" cy="132.9" r="2.08" opacity="0.62"/> <circle cx="555.7" cy="114.5" r="2.10" opacity="0.63"/> <circle cx="564.3" cy="125.5" r="2.10" opacity="0.63"/></g>
@@ -1062,24 +1327,13 @@
     <div class="hero-content">
         <div class="wrap">
             <span class="eyebrow reveal is-visible" data-i18n="hero.eyebrow">CENTRO HOMOLOGADO AESA · TCP</span>
-            <a href="#cursos" class="vr-badge reveal is-visible" style="transition-delay:.05s">
-                <span class="vr-star"><svg viewBox="0 0 24 24"><use href="#icon-star"/></svg></span>
-                <svg viewBox="0 0 24 24"><use href="#icon-vr"/></svg>
-                <span data-i18n="hero.vrBadge">Primera escuela de España con formación en Realidad Virtual: extinción de incendios y evacuación</span>
-            </a>
-            <h1 class="reveal is-visible" style="transition-delay:.1s" data-i18n-html="hero.title">Tu carrera <em>despega</em> aquí.</h1>
-            <p class="lede reveal is-visible" style="transition-delay:.2s" data-i18n="hero.lede">
-                Formamos tripulantes de cabina de pasajeros con formación oficial AESA, prácticas reales en un avión de Iberia,
-                instructores en activo y un plan de estudios pensado para que vueles con una aerolínea, no solo para aprobar un examen.
+            <h1 class="reveal is-visible" id="heroTitle" style="transition-delay:.1s" data-i18n-html="hero.title">Tu futuro, listo para <em>despegar</em>.</h1>
+            <p class="lede reveal is-visible" id="heroLede" style="transition-delay:.2s" data-i18n="hero.lede">
+                La aventura de tu vida puede empezar hoy. Viajar, descubrir nuevos países, conocer personas de todo el mundo y convertir la aviación en tu profesión. En Global Crew recibirás una formación oficial AESA con un enfoque claro: prepararte para conseguir tu primer trabajo como Tripulante de Cabina y ayudarte a dar el salto a una aerolínea.
             </p>
             <div class="hero-cta reveal is-visible" style="transition-delay:.3s">
                 <a href="#cursos" class="btn btn-primary" data-i18n="hero.ctaCourses">Ver los cursos</a>
                 <a href="#contacto" class="btn btn-ghost" data-i18n="hero.ctaCall">Reservar una llamada</a>
-            </div>
-            <div class="hero-meta reveal is-visible" style="transition-delay:.4s">
-                <div><b data-count="7">0</b><span data-i18n="hero.metaYears">años formando TCP</span></div>
-                <div><b data-count="94" data-suffix="%">0</b><span data-i18n="hero.metaJobs">inserción laboral</span></div>
-                <div><b data-count="9">0</b><span data-i18n="hero.metaWeeks">semanas, curso completo</span></div>
             </div>
         </div>
     </div>
@@ -1112,11 +1366,86 @@
                 <div class="stat-label" data-i18n="stats.employability">Empleabilidad</div>
             </div>
             <div class="stat-card reveal" style="transition-delay:.3s">
-                <div class="stat-num"><span data-count="4">0</span></div>
-                <div class="stat-label" data-i18n="stats.execWeeks">Semanas, TCP Ejecutivo</div>
+                <div class="stat-num"><span data-count="9">0</span></div>
+                <div class="stat-label" data-i18n="stats.execWeeks">Semanas, duración curso TCP</div>
             </div>
         </div>
-        <p class="stats-tagline reveal" style="transition-delay:.4s"><svg viewBox="0 0 24 24" style="width:15px;height:15px;transform:rotate(90deg);vertical-align:-2px;margin-right:6px;"><use href="#icon-plane"/></svg><span data-i18n="stats.tagline">La escuela TCP de Valencia con más alumnos volando</span></p>
+        <div class="stats-tagline-banner reveal" style="transition-delay:.4s">
+            <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+            <span data-i18n="stats.tagline">La escuela TCP de Valencia con más alumnos volando</span>
+        </div>
+        <p class="stats-vr-note reveal" style="transition-delay:.5s">
+            <svg viewBox="0 0 24 24"><use href="#icon-vr"/></svg>
+            <span data-i18n="stats.vrNote">Primera escuela de España con formación en Realidad Virtual: incendios y evacuación</span>
+            <span class="stats-vr-tag" data-i18n="stats.vrTag">NOVEDAD</span>
+        </p>
+    </div>
+</section>
+<div class="route-divider" data-wp="2">
+    <div class="route-inner">
+        <span class="route-label" data-i18n="wp.02">WP02 · RUTA DE FORMACIÓN</span>
+        <div class="route-track"><svg class="plane-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+        <span class="route-dest" data-i18n="wp.02dest">ELIGE TU PROGRAMA</span>
+    </div>
+</div>
+
+<!-- ============ COURSES ============ -->
+<section class="courses" id="cursos">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="courses.eyebrow">NUESTROS CURSOS</span>
+            <h2 data-i18n="courses.title">Dos programas, un mismo destino: volar.</h2>
+            <p data-i18n="courses.subtitle">Formación oficial AESA según el Reglamento (UE) nº 290/2012, con prácticas reales en un avión de Iberia desde el primer mes.</p>
+        </div>
+        <div class="next-course reveal" id="nextCourseCard">
+            <div class="next-course-icon"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+            <div class="next-course-body">
+                <span class="next-course-label"><i></i><span data-i18n="courses.next.label">PRÓXIMA CONVOCATORIA</span></span>
+                <div class="next-course-date" id="nextCourseCardDate">SEPTIEMBRE 2026</div>
+                <div class="next-course-sub" data-i18n="courses.next.sub">Plazas limitadas — reserva ya la tuya.</div>
+            </div>
+            <a href="#contacto" class="next-course-cta" data-i18n="courses.next.cta">Reservar mi plaza →</a>
+        </div>
+        <div class="course-grid course-grid-2">
+            <div class="pass pass-red reveal">
+                <div class="pass-main">
+                    <span class="pass-code">TCP · 01</span>
+                    <h3 data-i18n="courses.tcp.name">Tripulante de Cabina de Pasajeros</h3>
+                    <p data-i18n="courses.tcp.desc">El programa completo: teoría oficial AESA, prácticas reales en un avión de Iberia y orientación laboral incluida.</p>
+                    <ul class="pass-list">
+                        <li data-i18n="courses.tcp.li1">9 asignaturas oficiales AESA</li>
+                        <li data-i18n="courses.tcp.li2">Prácticas en un A300 de Iberia (Manises)</li>
+                        <li data-i18n="courses.tcp.li3">3 asignaturas exclusivas + Inglés</li>
+                        <li data-i18n="courses.tcp.li4">5 experiencias formativas</li>
+                        <li data-i18n="courses.tcp.li5">Formación TCP más completa de Valencia</li>
+                    </ul>
+                </div>
+                <div class="pass-tear">
+                    <div class="pass-duration"><span data-i18n="courses.duration">DURACIÓN</span><b data-i18n="courses.tcp.weeks">9 semanas</b></div>
+                    <div class="pass-price"><span data-i18n="courses.price">PRECIO</span><b data-i18n="courses.tcp.price">3.300 €</b></div>
+                    <button type="button" class="pass-link" data-course="tcp"><span data-i18n="courses.more">Saber más</span> <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></button>
+                </div>
+            </div>
+            <div class="pass pass-featured reveal" style="transition-delay:.1s">
+                <div class="pass-main">
+                    <span class="pass-code">TCP · EJECUTIVO</span>
+                    <h3 data-i18n="courses.exec.name">TCP Ejecutivo</h3>
+                    <p data-i18n="courses.exec.desc">El mejor y más completo curso de TCP Ejecutivo de España. El complemento para llevar tu formación de Cabin Crew a otro nivel y acceder a más oportunidades: servicio VIP, protocolo y aviación privada.</p>
+                    <ul class="pass-list">
+                        <li data-i18n="courses.exec.li1">4 asignaturas exclusivas TCP Ejecutivo</li>
+                        <li>Silver Service Training</li>
+                        <li>VIP Protocol &amp; Etiquette</li>
+                        <li>Private Jet Operations</li>
+                        <li>Premium Hospitality Experience</li>
+                    </ul>
+                </div>
+                <div class="pass-tear">
+                    <div class="pass-duration"><span data-i18n="courses.duration">DURACIÓN</span><b data-i18n="courses.exec.weeks">1 semana</b></div>
+                    <div class="pass-price"><span data-i18n="courses.price">PRECIO</span><b data-i18n="courses.exec.price">750 €</b></div>
+                    <button type="button" class="pass-link" data-course="tcp-exp"><span data-i18n="courses.more">Saber más</span> <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></button>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1126,8 +1455,8 @@
         <div class="test-promo-card reveal">
             <div class="test-promo-text">
                 <span class="eyebrow" data-i18n="testPromo.eyebrow">TEST RÁPIDO · 1 MINUTO</span>
-                <h3 data-i18n="testPromo.title">¿Tienes lo que hace falta para ser Cabin Crew?</h3>
-                <p data-i18n="testPromo.body">Responde 6 preguntas y despega: descubre tu perfil de tripulante mientras el avión va tomando pista en tiempo real.</p>
+                <h3 data-i18n="testPromo.title">¿Estás hecho para volar?</h3>
+                <p data-i18n="testPromo.body">Con solo 6 preguntas sabrás si reúnes las cualidades que buscan las aerolíneas y cómo puedes prepararte para conseguir tu primer trabajo como TCP.</p>
             </div>
             <div class="test-promo-plane"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
             <a href="test-cabin-crew.html" class="btn btn-primary test-promo-cta" data-i18n="testPromo.cta">Descubre tu perfil como Cabin Crew</a>
@@ -1159,72 +1488,6 @@
     </div>
 </section>
 
-<div class="route-divider" data-wp="2">
-    <div class="route-inner">
-        <span class="route-label" data-i18n="wp.02">WP02 · RUTA DE FORMACIÓN</span>
-        <div class="route-track"><svg class="plane-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
-        <span class="route-dest" data-i18n="wp.02dest">ELIGE TU PROGRAMA</span>
-    </div>
-</div>
-
-<!-- ============ COURSES ============ -->
-<section class="courses" id="cursos">
-    <div class="wrap">
-        <div class="section-head reveal">
-            <span class="eyebrow" data-i18n="courses.eyebrow">NUESTROS CURSOS</span>
-            <h2 data-i18n="courses.title">Dos programas, un mismo destino: volar.</h2>
-            <p data-i18n="courses.subtitle">Formación oficial AESA según el Reglamento (UE) nº 290/2012, con prácticas reales en un avión de Iberia desde el primer mes.</p>
-        </div>
-        <div class="next-course reveal" id="nextCourseCard">
-            <div class="next-course-icon"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
-            <div class="next-course-body">
-                <span class="next-course-label"><i></i><span data-i18n="courses.next.label">PRÓXIMA CONVOCATORIA</span></span>
-                <div class="next-course-date" id="nextCourseCardDate">SEPTIEMBRE 2026</div>
-                <div class="next-course-sub" data-i18n="courses.next.sub">Plazas limitadas — reserva ya la tuya.</div>
-            </div>
-            <a href="#contacto" class="next-course-cta" data-i18n="courses.next.cta">Reservar mi plaza →</a>
-        </div>
-        <div class="course-grid course-grid-2">
-            <div class="pass reveal">
-                <div class="pass-main">
-                    <span class="pass-code">TCP · 01</span>
-                    <h3 data-i18n="courses.tcp.name">Tripulante de Cabina de Pasajeros</h3>
-                    <p data-i18n="courses.tcp.desc">El programa completo: teoría oficial AESA, prácticas reales en un avión de Iberia y orientación laboral incluida.</p>
-                    <ul class="pass-list">
-                        <li data-i18n="courses.tcp.li1">9 asignaturas oficiales AESA</li>
-                        <li data-i18n="courses.tcp.li2">Prácticas en un A300 de Iberia (Manises)</li>
-                        <li data-i18n="courses.tcp.li3">Prácticas en Realidad Virtual: incendios y evacuación</li>
-                        <li data-i18n="courses.tcp.li4">Certificado oficial AESA</li>
-                        <li data-i18n="courses.tcp.li5">Asesoramiento laboral hasta que vueles</li>
-                    </ul>
-                </div>
-                <div class="pass-tear">
-                    <div class="pass-duration"><span data-i18n="courses.duration">DURACIÓN</span><b data-i18n="courses.tcp.weeks">9 semanas</b></div>
-                    <button type="button" class="pass-link" data-course="tcp"><span data-i18n="courses.more">Saber más</span> <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></button>
-                </div>
-            </div>
-            <div class="pass pass-featured reveal" style="transition-delay:.1s">
-                <div class="pass-main">
-                    <span class="pass-code">TCP · EJECUTIVO</span>
-                    <h3 data-i18n="courses.exec.name">TCP Ejecutivo</h3>
-                    <p data-i18n="courses.exec.desc">El complemento para llevar tu formación de Cabin Crew a otro nivel y acceder a más oportunidades: servicio VIP, protocolo y aviación privada.</p>
-                    <ul class="pass-list">
-                        <li data-i18n="courses.exec.li1">4 asignaturas exclusivas TCP Ejecutivo</li>
-                        <li>Silver Service Training</li>
-                        <li>VIP Protocol &amp; Etiquette</li>
-                        <li>Private Jet Operations</li>
-                        <li>Premium Hospitality Experience</li>
-                    </ul>
-                </div>
-                <div class="pass-tear">
-                    <div class="pass-duration"><span data-i18n="courses.duration">DURACIÓN</span><b data-i18n="courses.exec.weeks">4 semanas</b></div>
-                    <button type="button" class="pass-link" data-course="tcp-exp"><span data-i18n="courses.more">Saber más</span> <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></button>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <div class="route-divider on-dark" data-wp="3">
     <div class="route-inner">
         <span class="route-label" data-i18n="wp.03">WP03 · VIDA EN LA ESCUELA</span>
@@ -1239,7 +1502,7 @@
         <div class="section-head on-dark reveal">
             <span class="eyebrow" data-i18n="gallery.eyebrow">NUESTRA ESCUELA</span>
             <h2 data-i18n="gallery.title">Así es un día en Global Crew.</h2>
-            <p data-i18n="gallery.subtitle">Mira cómo es la escuela por dentro y descubre a algunos de los alumnos que ya están volando.</p>
+            <p data-i18n="gallery.subtitle">Mira cómo es la escuela por dentro y conoce a muchos de nuestros alumnos que ya están volando. ¿Eres tú el siguiente?</p>
         </div>
         <div class="slideshow">
             <div class="video-embed reveal" id="videoEmbed" data-video-id="3zQ7vnm3xwE">
@@ -1291,8 +1554,147 @@
                 </div>
             </div>
         </div>
+
+        <div class="seatmap-gallery reveal">
+            <div class="seatmap-head">
+                <svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                <span data-i18n="seatmap.label">ELIGE TU ASIENTO Y CONOCE NUESTRAS INSTALACIONES</span>
+            </div>
+            <div class="seatmap-cabin">
+                <div class="seatmap-nose"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg><span data-i18n="seatmap.front">FRENTE DE LA CABINA</span></div>
+                <div class="seatmap-rows">
+                    <div class="seatmap-row">
+                        <span class="seatmap-rownum">1</span>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="1A">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">1A</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="1B">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">1B</span>
+                            </button>
+                        </div>
+                        <div class="seatmap-aisle"></div>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="1C">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">1C</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="1D">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">1D</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="seatmap-row">
+                        <span class="seatmap-rownum">2</span>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="2A">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">2A</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="2B">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">2B</span>
+                            </button>
+                        </div>
+                        <div class="seatmap-aisle"></div>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="2C">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">2C</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="2D">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">2D</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="seatmap-row">
+                        <span class="seatmap-rownum">3</span>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="3A">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">3A</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="3B">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">3B</span>
+                            </button>
+                        </div>
+                        <div class="seatmap-aisle"></div>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="3C">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">3C</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="3D">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">3D</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="seatmap-row">
+                        <span class="seatmap-rownum">4</span>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="4A">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">4A</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="4B">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">4B</span>
+                            </button>
+                        </div>
+                        <div class="seatmap-aisle"></div>
+                        <div class="seatmap-block">
+                            <button type="button" class="seat seat-empty" data-seat-id="4C">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">4C</span>
+                            </button>
+                            <button type="button" class="seat seat-empty" data-seat-id="4D">
+                                <img class="seat-photo" src="" alt="" loading="lazy" style="display:none;">
+                                <svg class="seat-empty-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                                <span class="seat-id">4D</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="seatmap-tail" data-i18n="seatmap.tail">COLA DE LA CABINA</div>
+            </div>
+        </div>
     </div>
 </section>
+
+<div class="seatmap-lightbox" id="seatmapLightbox">
+    <button type="button" class="seatmap-lightbox-arrow prev" id="seatmapLightboxPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><use href="#icon-chevron-l"/></svg></button>
+    <div class="seatmap-lightbox-stage">
+        <button type="button" class="seatmap-lightbox-close" id="seatmapLightboxClose" aria-label="Cerrar"><svg viewBox="0 0 24 24"><use href="#icon-close"/></svg></button>
+        <img id="seatmapLightboxImg" src="" alt="">
+        <div class="seatmap-lightbox-info">
+            <span class="seatmap-lightbox-seat" id="seatmapLightboxSeat"></span>
+            <span class="seatmap-lightbox-cap" id="seatmapLightboxCap"></span>
+        </div>
+    </div>
+    <button type="button" class="seatmap-lightbox-arrow next" id="seatmapLightboxNext" aria-label="Siguiente"><svg viewBox="0 0 24 24"><use href="#icon-chevron-r"/></svg></button>
+</div>
+
 
 <!-- ============ ALUMNI FULL GALLERY MODAL ============ -->
 <div class="alumni-gallery-overlay" id="alumniGalleryOverlay">
@@ -1320,8 +1722,8 @@
     <div class="wrap">
         <div class="section-head reveal">
             <span class="eyebrow" data-i18n="practicals.eyebrow">FORMACIÓN 100% PRÁCTICA</span>
-            <h2 data-i18n="practicals.title">No es teoría. Es entrenamiento real.</h2>
-            <p data-i18n="practicals.subtitle">Extintores reales, chalecos salvavidas, máscaras de oxígeno, señalización de emergencia... así son las prácticas oficiales AESA en Global Crew.</p>
+            <h2 data-i18n="practicals.title">Tu primer destino no es el aula. Es una aerolínea.</h2>
+            <p data-i18n="practicals.subtitle">Por eso nuestra formación va mucho más allá de cumplir los requisitos de AESA. Cada sesión está diseñada para desarrollar las competencias, la actitud y la seguridad que buscan las compañías aéreas cuando seleccionan nuevos TCP.</p>
         </div>
         <div class="practicals-grid">
             <div class="practicals-photo reveal"><img src="images/practicals-extintor.jpg" alt="Alumno practicando con extintor real" loading="lazy"><span class="practicals-caption" data-i18n="practicals.c1">Extinción de incendios</span></div>
@@ -1354,6 +1756,7 @@
             <svg id="worldMapSvg" viewBox="0 0 1000 480" class="world-map-svg"></svg>
         </div>
         <div class="world-map-legend" id="worldMapLegend"></div>
+        <p class="world-map-legend-hint">← Desliza para ver todos los destinos →</p>
     </div>
 </section>
 
@@ -1373,32 +1776,32 @@
             <h2 data-i18n="team.title">Instructores que siguen volando.</h2>
             <p data-i18n="team.subtitle">Profesionales en activo del sector aéreo, cada uno especializado en una parte distinta de tu formación.</p>
         </div>
-        <div class="team-grid">
+        <div class="team-grid" id="teamGrid">
             <div class="crew-card reveal">
-                <img class="crew-photo" src="images/crew-nabila.jpg" alt="Nabila, instructora de Medicina Aeronáutica" loading="lazy">
-                <h4>Nabila</h4>
-                <div class="role" data-i18n="team.nabila.role">Enfermera · Instructora</div>
-                <span class="crew-subject" data-i18n="team.nabila.subject">Medicina aeronáutica y primeros auxilios</span>
-                <p class="crew-bio" data-i18n="team.nabila.bio">Enfermera en activo. Enseña a los alumnos a administrar oxígeno, hacer RCP y actuar ante cualquier emergencia médica a bordo.</p>
-            </div>
-            <div class="crew-card reveal" style="transition-delay:.08s">
-                <img class="crew-photo" src="images/crew-manuel.jpg" alt="Manuel, instructor de Conocimientos Generales de Aviación" loading="lazy">
-                <h4>Manuel</h4>
-                <div class="role" data-i18n="team.manuel.role">Piloto · Instructor</div>
-                <span class="crew-subject" data-i18n="team.manuel.subject">Conocimientos generales de aviación</span>
-                <p class="crew-bio" data-i18n="team.manuel.bio">Piloto en activo. Acerca a los alumnos la realidad de la navegación aérea y el funcionamiento de una aeronave desde la cabina de mando.</p>
-            </div>
-            <div class="crew-card reveal" style="transition-delay:.16s">
                 <img class="crew-photo" src="images/crew-kike.jpg" alt="Kike, director de formación de Global Crew Valencia" loading="lazy">
                 <h4>Kike</h4>
                 <div class="role" data-i18n="team.kike.role">TCP en Iberia · Director de la escuela</div>
                 <span class="crew-subject" data-i18n="team.kike.subject">Preparación de entrevistas y orientación laboral</span>
                 <p class="crew-bio" data-i18n="team.kike.bio">TCP en Iberia. Como director de Global Crew, prepara a cada alumno de forma individual para sus entrevistas y le acompaña hasta verle volar.</p>
             </div>
+            <div class="crew-card reveal" style="transition-delay:.08s">
+                <img class="crew-photo" src="images/crew-nabila.jpg" alt="Nabila, instructora de Medicina Aeronáutica" loading="lazy">
+                <h4>Nabila</h4>
+                <div class="role" data-i18n="team.nabila.role">Enfermera · Instructora</div>
+                <span class="crew-subject" data-i18n="team.nabila.subject">Medicina aeronáutica y primeros auxilios</span>
+                <p class="crew-bio" data-i18n="team.nabila.bio">Enfermera en activo. Enseña a los alumnos a administrar oxígeno, hacer RCP y actuar ante cualquier emergencia médica a bordo.</p>
+            </div>
+            <div class="crew-card reveal" style="transition-delay:.16s">
+                <img class="crew-photo" src="images/crew-manuel.jpg" alt="Manuel, instructor de Conocimientos Generales de Aviación" loading="lazy">
+                <h4>Manuel</h4>
+                <div class="role" data-i18n="team.manuel.role">Piloto en Ryanair · Instructor</div>
+                <span class="crew-subject" data-i18n="team.manuel.subject">Conocimientos generales de aviación</span>
+                <p class="crew-bio" data-i18n="team.manuel.bio">Piloto en activo. Acerca a los alumnos la realidad de la navegación aérea y el funcionamiento de una aeronave desde la cabina de mando.</p>
+            </div>
             <div class="crew-card reveal">
                 <img class="crew-photo" src="images/crew-david.jpg" alt="David, instructor de Operación Normal y Emergencia" loading="lazy">
                 <h4>David</h4>
-                <div class="role" data-i18n="team.david.role">Instructor</div>
+                <div class="role" data-i18n="team.david.role">TCP en Air Europa · Instructor</div>
                 <span class="crew-subject" data-i18n="team.david.subject">ONE (Operación Normal y de Emergencia) y Fuego</span>
                 <p class="crew-bio" data-i18n="team.david.bio">Enseña a los alumnos a actuar ante cualquier situación en cabina, desde la operación normal hasta la extinción de un fuego real.</p>
             </div>
@@ -1412,7 +1815,7 @@
             <div class="crew-card reveal">
                 <img class="crew-photo" src="images/crew-alicia.jpg" alt="Alicia, instructora de CRM" loading="lazy">
                 <h4>Alicia</h4>
-                <div class="role" data-i18n="team.alicia.role">Instructora</div>
+                <div class="role" data-i18n="team.alicia.role">TCP en Air Nostrum · Instructora</div>
                 <span class="crew-subject" data-i18n="team.alicia.subject">CRM (Gestión de Recursos de la Tripulación)</span>
                 <p class="crew-bio" data-i18n="team.alicia.bio">Enseña a coordinarse como equipo en cabina: comunicación, liderazgo y toma de decisiones conjunta ante cualquier situación.</p>
             </div>
@@ -1446,44 +1849,28 @@
 
 <div class="route-divider" data-wp="8">
     <div class="route-inner">
-        <span class="route-label" data-i18n="wp.08">WP08 · DESTINO FINAL</span>
+        <span class="route-label" data-i18n="wp.08blog">WP08 · EN EL BLOG</span>
         <div class="route-track"><svg class="plane-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
-        <span class="route-dest" data-i18n="wp.08dest">TU CARRERA</span>
+        <span class="route-dest" data-i18n="wp.08blogdest">CONSEJOS Y NOTICIAS</span>
     </div>
 </div>
 
-<!-- ============ TESTIMONIALS ============ -->
-<section class="testimonials">
+<!-- ============ BLOG ============ -->
+<section class="blog-section" id="blog">
     <div class="wrap">
-        <div class="ife-frame reveal">
-            <div class="ife-topbar">
-                <span class="ife-camera"></span>
-                <span class="ife-channel" data-i18n="testi.channel">GLOBAL CREW TV · CANAL TESTIMONIOS</span>
-                <span class="ife-signal"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></span>
-            </div>
-            <div class="ife-screen">
-                <div class="testi-track" id="testiTrack">
-                    <div class="testi active">
-                        <p data-i18n="testi.q1">"Entré sin saber nada del sector y salí con contrato en mano. Las prácticas reales en el avión marcaron la diferencia."</p>
-                        <div class="who" data-i18n="testi.a1">— Alumna, promoción TCP</div>
-                    </div>
-                    <div class="testi">
-                        <p data-i18n="testi.q2">"Los profesores siguen volando, así que todo lo que enseñan pasa por la realidad de una cabina, no solo por un libro."</p>
-                        <div class="who" data-i18n="testi.a2">— Alumno, TCP Ejecutivo</div>
-                    </div>
-                    <div class="testi">
-                        <p data-i18n="testi.q3">"El acompañamiento hasta la entrevista fue clave. Me prepararon de forma individual hasta que conseguí volar."</p>
-                        <div class="who" data-i18n="testi.a3">— Alumno, promoción TCP</div>
-                    </div>
-                </div>
-            </div>
-            <div class="ife-bottombar">
-                <span class="ife-play"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></span>
-                <div class="ife-scrub"><div class="ife-scrub-fill" id="ifeScrubFill"></div></div>
-                <div class="testi-dots" id="testiDots"></div>
-            </div>
-            <span class="ife-btn ife-btn-left"></span>
-            <span class="ife-btn ife-btn-right"></span>
+        <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="blog.eyebrow">BLOG</span>
+            <h2 data-i18n="blog.title">Consejos, noticias y la vida real de un TCP.</h2>
+            <p data-i18n="blog.subtitle">Novedades de la escuela, próximas convocatorias y todo lo que te ayude a conocer mejor cómo es de verdad este trabajo.</p>
+        </div>
+        <div class="blog-grid" id="blogGrid">
+            <p class="blog-loading" id="blogLoading" data-i18n="blog.loading">Cargando artículos...</p>
+        </div>
+        <div class="section-more">
+            <a href="blog.html" class="section-more-btn">
+                <span data-i18n="blog.viewAll">Ver todos los artículos</span>
+                <svg viewBox="0 0 24 24"><use href="#icon-chevron-r"/></svg>
+            </a>
         </div>
     </div>
 </section>
@@ -1505,55 +1892,55 @@
             <p data-i18n="faq.subtitle">Y si tu duda no está aquí, escríbenos por WhatsApp y te respondemos al momento.</p>
         </div>
         <div class="faq-list" id="faqList">
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span data-i18n="faq.q1">¿Qué os diferencia de otras escuelas TCP?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
+                </summary>
                 <div class="faq-answer"><p data-i18n="faq.a1">Somos la primera escuela de España en incluir formación en Realidad Virtual para extinción de incendios y evacuación, además de las prácticas reales en un avión A300 de Iberia. Eso, junto al acompañamiento individual hasta que empiezas a volar, es lo que nos diferencia.</p></div>
-            </div>
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+            </details>
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span data-i18n="faq.q2">¿Necesito saber inglés para apuntarme?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
+                </summary>
                 <div class="faq-answer"><p data-i18n="faq.a2">No hace falta un nivel alto para empezar. Durante el curso trabajamos el inglés específico de la profesión (el que se usa a bordo), así que llegas preparado/a a las entrevistas aunque no partas de un nivel avanzado.</p></div>
-            </div>
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+            </details>
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span>¿Qué pasa si no supero el examen médico?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
+                </summary>
                 <div class="faq-answer"><p>Te orientamos antes de que lo hagas para que sepas qué esperar y minimices sorpresas. La mayoría de nuestros alumnos lo superan sin problema; si tienes dudas sobre tu caso concreto, coméntanoslo en la entrevista informativa y te asesoramos sin compromiso.</p></div>
-            </div>
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+            </details>
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span>¿Hay algún límite de edad?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
+                </summary>
                 <div class="faq-answer"><p data-i18n="faq.a3">Para empezar el curso necesitas tener 18 años cumplidos. No hay una edad máxima: cada aerolínea tiene sus propios requisitos, y te ayudamos a identificar cuáles encajan mejor con tu perfil.</p></div>
-            </div>
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+            </details>
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span data-i18n="faq.q4">¿Puedo financiar el curso?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
-                <div class="faq-answer"><p data-i18n="faq.a4">Sí, ofrecemos financiación hasta en 12 meses sin intereses. Lo hablamos contigo en la entrevista informativa para ajustarlo a tu situación.</p></div>
-            </div>
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+                </summary>
+                <div class="faq-answer"><p data-i18n="faq.a4">Sí, ofrecemos financiación hasta en 12 meses. Lo hablamos contigo en la entrevista informativa para ajustarlo a tu situación.</p></div>
+            </details>
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span data-i18n="faq.q5">¿De verdad ayudáis a conseguir trabajo al terminar?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
+                </summary>
                 <div class="faq-answer"><p data-i18n="faq.a5">Sí. Incluye preparación de entrevista individual e ilimitada con nuestro director, TCP en Iberia, además de asesoramiento laboral continuo hasta que empieces a volar y acceso a procesos de selección reales.</p></div>
-            </div>
-            <div class="faq-item reveal">
-                <button type="button" class="faq-question">
+            </details>
+            <details class="faq-item reveal" name="faq-group">
+                <summary class="faq-question">
                     <span data-i18n="faq.q6">¿Cuál es la diferencia entre el TCP normal y el TCP Ejecutivo?</span>
                     <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
-                </button>
+                </summary>
                 <div class="faq-answer"><p data-i18n="faq.a6">Ambos incluyen la misma formación oficial AESA. El TCP Ejecutivo es un complemento para llevar tu formación de TCP a otro nivel: añade 4 asignaturas exclusivas en servicio VIP, protocolo y aviación privada, y te abre acceso a más oportunidades dentro del sector.</p></div>
-            </div>
+            </details>
         </div>
     </div>
 </section>
@@ -1601,9 +1988,15 @@
                         </select>
                     </div>
                 </div>
-                <div class="form-row">
+                <div class="form-row form-row-grow">
                     <label for="cf-message" data-i18n="contact.message">Mensaje para el profesor</label>
                     <textarea id="cf-message" name="message" placeholder="Cuéntanos qué te gustaría saber sobre el curso, fechas o requisitos de acceso..." data-i18n-placeholder="contact.messagePh" required></textarea>
+                </div>
+                <!-- Honeypot: invisible to real people, bots that auto-fill every field will fill this in.
+                     Formspree discards any submission where a field named "_gotcha" is non-empty. -->
+                <div class="form-hp" aria-hidden="true">
+                    <label for="cf-hp">¿Cuál es tu apellido?</label>
+                    <input type="text" id="cf-hp" name="_gotcha" tabindex="-1" autocomplete="off">
                 </div>
                 <button type="submit" class="form-submit"><span data-i18n="contact.submit">Enviar mensaje</span> <svg viewBox="0 0 24 24" style="width:15px;height:15px;transform:rotate(90deg);"><use href="#icon-plane"/></svg></button>
                 <p class="form-note" id="formNote"></p>
@@ -1635,11 +2028,14 @@
                     </div>
                     <div class="contact-info-row">
                         <svg viewBox="0 0 24 24" fill="none"><path d="M4 6H20V18H4V6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                        <span>info@globalcrewvalencia.com</span>
+                        <span>info@globalcrewtcp.com</span>
                     </div>
                     <div class="contact-info-row">
                         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                        <span data-i18n="contact.hours">Lunes a viernes, 9:00 – 18:00</span>
+                        <div>
+                            <span data-i18n="contact.hours">Lunes a viernes, 8:30 – 16:30</span><br>
+                            <span data-i18n="contact.visit" style="font-size:.85em;opacity:.75;">Visita la escuela con cita previa</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1650,7 +2046,7 @@
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
     <div class="footer-photo">
-        <img src="images/footer-group.jpg" alt="Equipo y alumnos de Global Crew Valencia" loading="lazy">
+        <img src="images/footer-crew-group.jpg" alt="Equipo y alumnos de Global Crew Valencia" loading="lazy">
     </div>
     <div class="wrap">
         <div class="footer-grid">
@@ -1678,13 +2074,14 @@
                 <ul>
                     <li><a href="#galeria" data-i18n="nav.school">La escuela</a></li>
                     <li><a href="#equipo" data-i18n="nav.team">Instructores</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
                     <li><a href="#" data-i18n="footer.faq">Preguntas frecuentes</a></li>
                 </ul>
             </div>
             <div>
                 <h4 data-i18n="footer.contactTitle">Contacto</h4>
                 <ul>
-                    <li><a href="mailto:info@globalcrewvalencia.com">info@globalcrewvalencia.com</a></li>
+                    <li><a href="mailto:info@globalcrewtcp.com">info@globalcrewtcp.com</a></li>
                     <li><a href="tel:+34696186558">+34 696 186 558</a></li>
                     <li><a href="#contacto">Carrer de les Garrigues, 1, 46001 València</a></li>
                 </ul>
@@ -1692,7 +2089,7 @@
         </div>
         <div class="footer-bottom">
             <span data-i18n="footer.copyright">© 2026 Global Crew Valencia · Escuela de Tripulantes.</span>
-            <span><a href="privacidad.html" data-i18n="footer.privacy">Privacidad</a> · <a href="cookies.html" data-i18n="footer.cookies">Cookies</a> · <a href="aviso-legal.html" data-i18n="footer.legal">Aviso legal</a></span>
+            <span><a href="privacidad.html" data-i18n="footer.privacy">Privacidad</a> · <a href="cookies.html" data-i18n="footer.cookies">Cookies</a> · <a href="aviso-legal.html" data-i18n="footer.legal">Aviso legal</a> · <a href="#" class="cookie-settings-link">Configurar cookies</a></span>
         </div>
     </div>
 </footer>
@@ -1713,7 +2110,7 @@
                 code: 'TCP · 01',
                 title: 'Tripulante de Cabina de Pasajeros',
                 tagline: 'El programa completo: de cero a certificado oficial AESA, con prácticas reales en un avión A300 de Iberia y acompañamiento hasta que empieces a volar.',
-                meta: ['9 semanas', 'Presencial · Valencia', 'Certificado oficial AESA', 'Financiación 0% hasta 12 meses'],
+                meta: ['9 semanas', 'Presencial · Valencia', 'Certificado oficial AESA', 'Financiación hasta 12 meses'],
                 blocks: [
                     {
                         heading: 'Asignaturas oficiales AESA',
@@ -1754,10 +2151,10 @@
                         items: [
                             'Formación en inglés durante todo el curso',
                             'Preparación de entrevista individual con nuestro director de la escuela, TCP en Iberia',
-                            'Asesoramiento laboral continuo hasta verte volar, con acceso a procesos de selección',
+                            'Asesoramiento laboral ilimitado hasta verte volar, y también más adelante si quieres cambiar de aerolínea, con acceso a procesos de selección',
                             'Uniformidad de diseño y maleta desde el primer día',
                             'Material didáctico incluido',
-                            'Financiación hasta en 12 meses sin intereses'
+                            'Financiación hasta en 12 meses'
                         ]
                     }
                 ]
@@ -1765,8 +2162,8 @@
             'tcp-exp': {
                 code: 'TCP · EJECUTIVO',
                 title: 'TCP Ejecutivo',
-                tagline: 'El complemento para llevar tu formación de Cabin Crew a otro nivel y acceder a más oportunidades: servicio VIP, protocolo y aviación privada.',
-                meta: ['4 semanas', 'Presencial · Valencia', 'Complemento a tu formación TCP'],
+                tagline: 'El mejor y más completo curso de TCP Ejecutivo de España: el complemento para llevar tu formación de Cabin Crew a otro nivel y acceder a más oportunidades: servicio VIP, protocolo y aviación privada.',
+                meta: ['1 semana', 'Presencial · Valencia', 'Complemento a tu formación TCP'],
                 blocks: [
                     {
                         heading: '4 asignaturas exclusivas TCP Ejecutivo',
@@ -1784,7 +2181,7 @@
                             'Acceso a un segmento con mayor exigencia, mejores condiciones y una demanda creciente de perfiles especializados',
                             'Grupos muy reducidos para maximizar la atención personalizada',
                             'Preparación de entrevista individual, ilimitada hasta que vueles',
-                            'Asesoramiento laboral continuo hasta verte volar'
+                            'Asesoramiento laboral ilimitado hasta verte volar, y también más adelante si quieres cambiar de aerolínea'
                         ]
                     }
                 ]
@@ -1795,7 +2192,7 @@
                 code: 'TCP · 01',
                 title: 'Cabin Crew Attendant',
                 tagline: 'The complete programme: from zero to an official AESA certificate, with real practicals on an Iberia A300 aircraft and support until you start flying.',
-                meta: ['9 weeks', 'On-site · Valencia', 'Official AESA certificate', '0% financing up to 12 months'],
+                meta: ['9 weeks', 'On-site · Valencia', 'Official AESA certificate', 'Financing up to 12 months'],
                 blocks: [
                     {
                         heading: 'Official AESA subjects',
@@ -1836,10 +2233,10 @@
                         items: [
                             'English training throughout the course',
                             'One-on-one interview preparation with our school director, an Iberia Cabin Crew member',
-                            'Ongoing career guidance until you start flying, with access to real selection processes',
+                            'Unlimited career guidance until you start flying, and later too if you ever want to switch airlines, with access to real selection processes',
                             'Branded uniform and suitcase from day one',
                             'Course materials included',
-                            'Financing up to 12 months, interest-free'
+                            'Financing up to 12 months'
                         ]
                     }
                 ]
@@ -1847,8 +2244,8 @@
             'tcp-exp': {
                 code: 'TCP · EXECUTIVE',
                 title: 'Executive Cabin Crew',
-                tagline: 'The add-on to take your Cabin Crew training to the next level and access more opportunities: VIP service, protocol and private aviation.',
-                meta: ['4 weeks', 'On-site · Valencia', 'Complement to your Cabin Crew training'],
+                tagline: 'The best and most complete Executive Cabin Crew course in Spain: the add-on to take your Cabin Crew training to the next level and access more opportunities: VIP service, protocol and private aviation.',
+                meta: ['1 week', 'On-site · Valencia', 'Complement to your Cabin Crew training'],
                 blocks: [
                     {
                         heading: '4 exclusive Executive Cabin Crew subjects',
@@ -1866,7 +2263,7 @@
                             'Access to a more demanding segment, with better conditions and growing demand for specialised profiles',
                             'Very small groups for more personalised attention',
                             'One-on-one interview preparation, unlimited until you start flying',
-                            'Ongoing career guidance until you start flying'
+                            'Unlimited career guidance until you start flying, and later too if you ever want to switch airlines'
                         ]
                     }
                 ]
@@ -1930,17 +2327,29 @@
         });
     }
 
+    // Turns *word* into an eye-catching highlighted badge. Escapes HTML first
+    // since this text can come from the CMS/API, then wraps *marked* segments.
+    function highlightStars(text) {
+        const escaped = String(text == null ? '' : text)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return escaped.replace(/\*(.+?)\*/g, '<span class="hl-flash">$1</span>');
+    }
+    const nextCourseEl = document.getElementById('nextCourseDate');
+    if (nextCourseEl) nextCourseEl.innerHTML = highlightStars(nextCourseEl.textContent);
+    const nextCourseCardEl = document.getElementById('nextCourseCardDate');
+    if (nextCourseCardEl) nextCourseCardEl.innerHTML = highlightStars(nextCourseCardEl.textContent);
+
     /* ===================== I18N (ES / EN) ===================== */
     const I18N = {
         es: {
             'nav.tagline': 'ESCUELA DE TRIPULANTES · VALENCIA',
-            'nav.courses': 'Cursos', 'nav.school': 'La escuela', 'nav.team': 'Instructores',
+            'nav.courses': 'Cursos', 'nav.school': 'La escuela', 'nav.team': 'Instructores', 'nav.blog': 'Blog',
             'nav.quiz': 'Descubre tu perfil', 'nav.contact': 'Contacto', 'nav.talk': 'Hablemos',
-            'announce.prefix': 'PRÓXIMO CURSO:', 'announce.suffix': '— plazas limitadas, reserva ya la tuya',
+            'announce.prefix': 'PRÓXIMO CURSO:',
             'hero.eyebrow': 'CENTRO HOMOLOGADO AESA · TCP',
             'hero.vrBadge': 'Primera escuela de España con formación en Realidad Virtual: extinción de incendios y evacuación',
-            'hero.title': 'Tu carrera <em>despega</em> aquí.',
-            'hero.lede': 'Formamos tripulantes de cabina de pasajeros con formación oficial AESA, prácticas reales en un avión de Iberia, instructores en activo y un plan de estudios pensado para que vueles con una aerolínea, no solo para aprobar un examen.',
+            'hero.title': 'Tu futuro, listo para <em>despegar</em>.',
+            'hero.lede': 'La aventura de tu vida puede empezar hoy. Viajar, descubrir nuevos países, conocer personas de todo el mundo y convertir la aviación en tu profesión. En Global Crew recibirás una formación oficial AESA con un enfoque claro: prepararte para conseguir tu primer trabajo como Tripulante de Cabina y ayudarte a dar el salto a una aerolínea.',
             'hero.ctaCourses': 'Ver los cursos', 'hero.ctaCall': 'Reservar una llamada',
             'hero.metaYears': 'años formando TCP', 'hero.metaJobs': 'inserción laboral', 'hero.metaWeeks': 'semanas, curso completo',
             'hero.scroll': 'DESLIZA',
@@ -1951,15 +2360,16 @@
             'wp.05': 'WP05 · ALREDEDOR DEL MUNDO', 'wp.05dest': 'MIRA HASTA DÓNDE LLEGAN',
             'wp.06': 'WP06 · TRIPULACIÓN DOCENTE', 'wp.06dest': 'CONOCE A TUS INSTRUCTORES',
             'wp.07': 'WP07 · RECONOCIMIENTO', 'wp.07dest': 'RESPALDO OFICIAL',
-            'wp.08': 'WP08 · DESTINO FINAL', 'wp.08dest': 'TU CARRERA',
+            'wp.08blog': 'WP08 · EN EL BLOG', 'wp.08blogdest': 'CONSEJOS Y NOTICIAS',
             'wp.09': 'WP09 · ANTES DE DESPEGAR', 'wp.09dest': 'RESOLVEMOS TUS DUDAS',
             'wp.10': 'WP10 · EMBARQUE INMEDIATO', 'wp.10dest': 'HABLEMOS',
             'stats.years': 'Años formando TCP', 'stats.students': 'Alumnos formados',
-            'stats.employability': 'Empleabilidad', 'stats.execWeeks': 'Semanas, TCP Ejecutivo',
+            'stats.employability': 'Empleabilidad', 'stats.execWeeks': 'Semanas, duración curso TCP',
             'stats.tagline': 'La escuela TCP de Valencia con más alumnos volando',
+            'stats.vrNote': 'Primera escuela de España con formación en Realidad Virtual: incendios y evacuación', 'stats.vrTag': 'NOVEDAD',
             'testPromo.eyebrow': 'TEST RÁPIDO · 1 MINUTO',
-            'testPromo.title': '¿Tienes lo que hace falta para ser Cabin Crew?',
-            'testPromo.body': 'Responde 6 preguntas y despega: descubre tu perfil de tripulante mientras el avión va tomando pista en tiempo real.',
+            'testPromo.title': '¿Estás hecho para volar?',
+            'testPromo.body': 'Con solo 6 preguntas sabrás si reúnes las cualidades que buscan las aerolíneas y cómo puedes prepararte para conseguir tu primer trabajo como TCP.',
             'testPromo.cta': 'Descubre tu perfil como Cabin Crew',
             'bp.eyebrow': 'PARA COMPARTIR', 'bp.title': 'Tu tarjeta de embarque hacia ser TCP.',
             'bp.body': 'Escribe tu nombre, genera tu tarjeta y compártela — el primer paso hacia tu nueva carrera empieza aquí.',
@@ -1971,16 +2381,19 @@
             'courses.tcp.name': 'Tripulante de Cabina de Pasajeros',
             'courses.tcp.desc': 'El programa completo: teoría oficial AESA, prácticas reales en un avión de Iberia y orientación laboral incluida.',
             'courses.tcp.li1': '9 asignaturas oficiales AESA', 'courses.tcp.li2': 'Prácticas en un A300 de Iberia (Manises)',
-            'courses.tcp.li3': 'Prácticas en Realidad Virtual: incendios y evacuación', 'courses.tcp.li4': 'Certificado oficial AESA',
-            'courses.tcp.li5': 'Asesoramiento laboral hasta que vueles',
+            'courses.tcp.li3': '3 asignaturas exclusivas + Inglés', 'courses.tcp.li4': '5 experiencias formativas',
+            'courses.tcp.li5': 'Formación TCP más completa de Valencia',
             'courses.duration': 'DURACIÓN', 'courses.tcp.weeks': '9 semanas', 'courses.more': 'Saber más',
+            'courses.price': 'PRECIO', 'courses.tcp.price': '3.300 €', 'courses.exec.price': '750 €',
             'courses.exec.name': 'TCP Ejecutivo',
-            'courses.exec.desc': 'El complemento para llevar tu formación de Cabin Crew a otro nivel y acceder a más oportunidades: servicio VIP, protocolo y aviación privada.',
-            'courses.exec.li1': '4 asignaturas exclusivas TCP Ejecutivo', 'courses.exec.weeks': '4 semanas',
+            'courses.exec.desc': 'El mejor y más completo curso de TCP Ejecutivo de España. El complemento para llevar tu formación de Cabin Crew a otro nivel y acceder a más oportunidades: servicio VIP, protocolo y aviación privada.',
+            'courses.exec.li1': '4 asignaturas exclusivas TCP Ejecutivo', 'courses.exec.weeks': '1 semana',
             'gallery.eyebrow': 'NUESTRA ESCUELA', 'gallery.title': 'Así es un día en Global Crew.',
-            'gallery.subtitle': 'Mira cómo es la escuela por dentro y descubre a algunos de los alumnos que ya están volando.',
+            'gallery.subtitle': 'Mira cómo es la escuela por dentro y conoce a muchos de nuestros alumnos que ya están volando. ¿Eres tú el siguiente?',
             'gallery.videoFallback': '¿No carga?', 'gallery.videoLink': 'Ver vídeo en YouTube',
             'alumni.eyebrow': 'ALUMNOS CONTRATADOS',
+            'seatmap.label': 'ELIGE TU ASIENTO Y CONOCE NUESTRAS INSTALACIONES', 'seatmap.front': 'FRENTE DE LA CABINA', 'seatmap.tail': 'COLA DE LA CABINA',
+            'seatmap.cap6': 'Nuestra escuela en Valencia',
             'alumni.fallback1.quote': '"Entré sin saber nada del sector y hoy vuelo con Iberia. Las prácticas reales en el A300 marcaron la diferencia."',
             'alumni.fallback1.airline': 'Ahora vuela con Iberia',
             'alumni.fallback2.quote': '"Apenas dos meses después de graduarme ya estaba volando de base en Valencia con Vueling."',
@@ -1993,8 +2406,8 @@
             'alumni.fallback5.airline': 'Ahora vuela con easyJet',
             'alumni.fallback6.quote': '"El programa intensivo y las prácticas oficiales AESA me llevaron directo a volar con World2Fly."',
             'alumni.fallback6.airline': 'Ahora vuela con World2Fly',
-            'practicals.eyebrow': 'FORMACIÓN 100% PRÁCTICA', 'practicals.title': 'No es teoría. Es entrenamiento real.',
-            'practicals.subtitle': 'Extintores reales, chalecos salvavidas, máscaras de oxígeno, señalización de emergencia... así son las prácticas oficiales AESA en Global Crew.',
+            'practicals.eyebrow': 'FORMACIÓN 100% PRÁCTICA', 'practicals.title': 'Tu primer destino no es el aula. Es una aerolínea.',
+            'practicals.subtitle': 'Por eso nuestra formación va mucho más allá de cumplir los requisitos de AESA. Cada sesión está diseñada para desarrollar las competencias, la actitud y la seguridad que buscan las compañías aéreas cuando seleccionan nuevos TCP.',
             'practicals.c1': 'Extinción de incendios', 'practicals.c2': 'Supervivencia en el agua',
             'practicals.c3': 'Señalización de emergencia', 'practicals.c4': 'Material de emergencia',
             'practicals.c5': 'Procedimientos de cabina', 'practicals.c6': 'Conocimientos de aviación',
@@ -2004,26 +2417,25 @@
             'team.subtitle': 'Profesionales en activo del sector aéreo, cada uno especializado en una parte distinta de tu formación.',
             'team.nabila.role': 'Enfermera · Instructora', 'team.nabila.subject': 'Medicina aeronáutica y primeros auxilios',
             'team.nabila.bio': 'Enfermera en activo. Enseña a los alumnos a administrar oxígeno, hacer RCP y actuar ante cualquier emergencia médica a bordo.',
-            'team.manuel.role': 'Piloto · Instructor', 'team.manuel.subject': 'Conocimientos generales de aviación',
+            'team.manuel.role': 'Piloto en Ryanair · Instructor', 'team.manuel.subject': 'Conocimientos generales de aviación',
             'team.manuel.bio': 'Piloto en activo. Acerca a los alumnos la realidad de la navegación aérea y el funcionamiento de una aeronave desde la cabina de mando.',
             'team.kike.role': 'TCP en Iberia · Director de la escuela', 'team.kike.subject': 'Preparación de entrevistas y orientación laboral',
             'team.kike.bio': 'TCP en Iberia. Como director de Global Crew, prepara a cada alumno de forma individual para sus entrevistas y le acompaña hasta verle volar.',
-            'team.david.role': 'Instructor', 'team.david.subject': 'ONE (Operación Normal y de Emergencia) y Fuego',
+            'team.david.role': 'TCP en Air Europa · Instructor', 'team.david.subject': 'ONE (Operación Normal y de Emergencia) y Fuego',
             'team.david.bio': 'Enseña a los alumnos a actuar ante cualquier situación en cabina, desde la operación normal hasta la extinción de un fuego real.',
             'team.amparo.role': 'TCP en Air Nostrum · Instructora', 'team.amparo.subject': 'Mercancías Peligrosas',
             'team.amparo.bio': 'TCP en activo en Air Nostrum. Enseña a identificar y gestionar mercancías peligrosas a bordo según la normativa AESA.',
-            'team.alicia.role': 'Instructora', 'team.alicia.subject': 'CRM (Gestión de Recursos de la Tripulación)',
+            'team.alicia.role': 'TCP en Air Nostrum · Instructora', 'team.alicia.subject': 'CRM (Gestión de Recursos de la Tripulación)',
             'team.alicia.bio': 'Enseña a coordinarse como equipo en cabina: comunicación, liderazgo y toma de decisiones conjunta ante cualquier situación.',
             'accred.eyebrow': 'ESCUELA HOMOLOGADA', 'accred.title': 'Formación reconocida por las autoridades aéreas.',
             'accred.body': 'Global Crew TCP Training es un centro de formación de TCP autorizado por AESA y el Ministerio de Transportes, Movilidad y Agenda Urbana para impartir cursos oficiales de TCP según el Reglamento (UE) nº 290/2012.',
             'accred.easa': 'Normativa EASA',
-            'testi.channel': 'GLOBAL CREW TV · CANAL TESTIMONIOS',
-            'testi.q1': '"Entré sin saber nada del sector y salí con contrato en mano. Las prácticas reales en el avión marcaron la diferencia."',
-            'testi.a1': '— Alumna, promoción TCP',
-            'testi.q2': '"Los profesores siguen volando, así que todo lo que enseñan pasa por la realidad de una cabina, no solo por un libro."',
-            'testi.a2': '— Alumno, TCP Ejecutivo',
-            'testi.q3': '"El acompañamiento hasta la entrevista fue clave. Me prepararon de forma individual hasta que conseguí volar."',
-            'testi.a3': '— Alumno, promoción TCP',
+            'blog.eyebrow': 'BLOG', 'blog.title': 'Consejos, noticias y la vida real de un TCP.',
+            'blog.subtitle': 'Novedades de la escuela, próximas convocatorias y todo lo que te ayude a conocer mejor cómo es de verdad este trabajo.',
+            'blog.filterNews': 'Noticias', 'blog.filterLife': 'Vida del TCP',
+            'blog.filterCourse': 'Curso TCP', 'blog.filterCuriosities': 'Curiosidades',
+            'blog.loading': 'Cargando artículos...', 'blog.empty': 'Muy pronto, los primeros artículos del blog.',
+            'blog.viewAll': 'Ver todos los artículos',
             'faq.eyebrow': 'PREGUNTAS FRECUENTES', 'faq.title': 'Lo que todo el mundo nos pregunta.',
             'faq.subtitle': 'Y si tu duda no está aquí, escríbenos por WhatsApp y te respondemos al momento.',
             'faq.q1': '¿Qué os diferencia de otras escuelas TCP?',
@@ -2033,7 +2445,7 @@
             'faq.q3': '¿Hay algún límite de edad?',
             'faq.a3': 'Para empezar el curso necesitas tener 18 años cumplidos. No hay una edad máxima: cada aerolínea tiene sus propios requisitos, y te ayudamos a identificar cuáles encajan mejor con tu perfil.',
             'faq.q4': '¿Puedo financiar el curso?',
-            'faq.a4': 'Sí, ofrecemos financiación hasta en 12 meses sin intereses. Lo hablamos contigo en la entrevista informativa para ajustarlo a tu situación.',
+            'faq.a4': 'Sí, ofrecemos financiación hasta en 12 meses. Lo hablamos contigo en la entrevista informativa para ajustarlo a tu situación.',
             'faq.q5': '¿De verdad ayudáis a conseguir trabajo al terminar?',
             'faq.a5': 'Sí. Incluye preparación de entrevista individual e ilimitada con nuestro director, TCP en Iberia, además de asesoramiento laboral continuo hasta que empieces a volar y acceso a procesos de selección reales.',
             'faq.q6': '¿Cuál es la diferencia entre el TCP normal y el TCP Ejecutivo?',
@@ -2046,7 +2458,8 @@
             'contact.message': 'Mensaje para el profesor',
             'contact.messagePh': 'Cuéntanos qué te gustaría saber sobre el curso, fechas o requisitos de acceso...',
             'contact.submit': 'Enviar mensaje', 'contact.cardTitle': 'Escuela Global Crew Valencia',
-            'contact.whatsapp': 'Escríbenos por WhatsApp', 'contact.hours': 'Lunes a viernes, 9:00 – 18:00',
+            'contact.whatsapp': 'Escríbenos por WhatsApp', 'contact.hours': 'Lunes a viernes, 8:30 – 16:30',
+            'contact.visit': 'Visita la escuela con cita previa',
             'footer.brandBio': 'Formación oficial AESA para tripulantes de cabina de pasajeros. Tu vocación, hecha profesión.',
             'footer.coursesTitle': 'Cursos', 'footer.course1': 'Tripulante de Cabina de Pasajeros', 'footer.course2': 'TCP Ejecutivo',
             'footer.schoolTitle': 'Escuela', 'footer.faq': 'Preguntas frecuentes', 'footer.contactTitle': 'Contacto',
@@ -2059,13 +2472,13 @@
         },
         en: {
             'nav.tagline': 'CABIN CREW SCHOOL · VALENCIA',
-            'nav.courses': 'Courses', 'nav.school': 'The school', 'nav.team': 'Instructors',
+            'nav.courses': 'Courses', 'nav.school': 'The school', 'nav.team': 'Instructors', 'nav.blog': 'Blog',
             'nav.quiz': 'Discover your profile', 'nav.contact': 'Contact', 'nav.talk': "Let's talk",
-            'announce.prefix': 'NEXT INTAKE:', 'announce.suffix': '— limited seats, reserve yours now',
+            'announce.prefix': 'NEXT INTAKE:',
             'hero.eyebrow': 'AESA-CERTIFIED CENTRE · CABIN CREW',
             'hero.vrBadge': 'The first school in Spain with Virtual Reality training: fire fighting and evacuation',
-            'hero.title': 'Your career <em>takes off</em> here.',
-            'hero.lede': 'We train cabin crew members with official AESA certification, real practicals on an Iberia aircraft, active-duty instructors and a curriculum designed to get you flying with an airline, not just to pass an exam.',
+            'hero.title': 'Your future, ready to <em>take off</em>.',
+            'hero.lede': 'The adventure of your life can start today. Travelling, discovering new countries, meeting people from all over the world, and turning aviation into your profession. At Global Crew you\'ll get official AESA training with a clear focus: preparing you to land your first job as Cabin Crew and helping you make the leap to an airline.',
             'hero.ctaCourses': 'See the courses', 'hero.ctaCall': 'Book a call',
             'hero.metaYears': 'years training Cabin Crew', 'hero.metaJobs': 'job placement rate', 'hero.metaWeeks': 'weeks, full course',
             'hero.scroll': 'SCROLL',
@@ -2076,15 +2489,16 @@
             'wp.05': 'WP05 · AROUND THE WORLD', 'wp.05dest': 'SEE HOW FAR THEY GO',
             'wp.06': 'WP06 · TEACHING CREW', 'wp.06dest': 'MEET YOUR INSTRUCTORS',
             'wp.07': 'WP07 · RECOGNITION', 'wp.07dest': 'OFFICIAL BACKING',
-            'wp.08': 'WP08 · FINAL DESTINATION', 'wp.08dest': 'YOUR CAREER',
+            'wp.08blog': 'WP08 · ON THE BLOG', 'wp.08blogdest': 'TIPS AND NEWS',
             'wp.09': 'WP09 · BEFORE TAKEOFF', 'wp.09dest': 'WE ANSWER YOUR QUESTIONS',
             'wp.10': 'WP10 · IMMEDIATE BOARDING', 'wp.10dest': "LET'S TALK",
             'stats.years': 'Years training Cabin Crew', 'stats.students': 'Students trained',
-            'stats.employability': 'Employability', 'stats.execWeeks': 'Weeks, Executive Cabin Crew',
+            'stats.employability': 'Employability', 'stats.execWeeks': 'Weeks, TCP course duration',
             'stats.tagline': 'The Cabin Crew school in Valencia with the most students flying',
+            'stats.vrNote': 'First school in Spain with Virtual Reality training: fire and evacuation', 'stats.vrTag': 'NEW',
             'testPromo.eyebrow': 'QUICK TEST · 1 MINUTE',
-            'testPromo.title': 'Do you have what it takes to be Cabin Crew?',
-            'testPromo.body': 'Answer 6 questions and take off: discover your crew profile while the plane taxis down the runway in real time.',
+            'testPromo.title': 'Are you cut out to fly?',
+            'testPromo.body': "With just 6 questions you'll find out if you have the qualities airlines look for, and how to prepare to land your first job as Cabin Crew.",
             'testPromo.cta': 'Discover your Cabin Crew profile',
             'bp.eyebrow': 'SHARE IT', 'bp.title': 'Your boarding pass towards becoming Cabin Crew.',
             'bp.body': "Type your name, generate your pass and share it — the first step towards your new career starts here.",
@@ -2096,16 +2510,19 @@
             'courses.tcp.name': 'Cabin Crew Attendant',
             'courses.tcp.desc': 'The complete programme: official AESA theory, real practicals on an Iberia aircraft, and career guidance included.',
             'courses.tcp.li1': '9 official AESA subjects', 'courses.tcp.li2': 'Practicals on an Iberia A300 (Manises)',
-            'courses.tcp.li3': 'Virtual Reality practicals: fire and evacuation', 'courses.tcp.li4': 'Official AESA certificate',
-            'courses.tcp.li5': 'Career guidance until you start flying',
+            'courses.tcp.li3': '3 exclusive subjects + English', 'courses.tcp.li4': '5 hands-on training experiences',
+            'courses.tcp.li5': 'The most complete Cabin Crew training in Valencia',
             'courses.duration': 'DURATION', 'courses.tcp.weeks': '9 weeks', 'courses.more': 'Learn more',
+            'courses.price': 'PRICE', 'courses.tcp.price': '€3,300', 'courses.exec.price': '€750',
             'courses.exec.name': 'Executive Cabin Crew',
-            'courses.exec.desc': 'The add-on to take your Cabin Crew training to the next level and access more opportunities: VIP service, protocol and private aviation.',
-            'courses.exec.li1': '4 exclusive Executive Cabin Crew subjects', 'courses.exec.weeks': '4 weeks',
+            'courses.exec.desc': 'The best and most complete Executive Cabin Crew course in Spain. The add-on to take your Cabin Crew training to the next level and access more opportunities: VIP service, protocol and private aviation.',
+            'courses.exec.li1': '4 exclusive Executive Cabin Crew subjects', 'courses.exec.weeks': '1 week',
             'gallery.eyebrow': 'OUR SCHOOL', 'gallery.title': 'A day at Global Crew.',
-            'gallery.subtitle': 'See what the school looks like inside and meet some of the students who are already flying.',
+            'gallery.subtitle': 'See what the school looks like inside and meet many of our students who are already flying. Are you next?',
             'gallery.videoFallback': "Won't load?", 'gallery.videoLink': 'Watch the video on YouTube',
             'alumni.eyebrow': 'HIRED STUDENTS',
+            'seatmap.label': 'CHOOSE YOUR SEAT AND GET TO KNOW OUR FACILITIES', 'seatmap.front': 'FRONT OF THE CABIN', 'seatmap.tail': 'BACK OF THE CABIN',
+            'seatmap.cap6': 'Our school in Valencia',
             'alumni.fallback1.quote': '"I joined knowing nothing about the industry and now I fly with Iberia. The real practicals on the A300 made the difference."',
             'alumni.fallback1.airline': 'Now flying with Iberia',
             'alumni.fallback2.quote': '"Barely two months after graduating I was already flying out of the Valencia base with Vueling."',
@@ -2118,8 +2535,8 @@
             'alumni.fallback5.airline': 'Now flying with easyJet',
             'alumni.fallback6.quote': '"The intensive programme and the official AESA practicals took me straight to flying with World2Fly."',
             'alumni.fallback6.airline': 'Now flying with World2Fly',
-            'practicals.eyebrow': '100% HANDS-ON TRAINING', 'practicals.title': "It's not theory. It's real training.",
-            'practicals.subtitle': "Real fire extinguishers, life vests, oxygen masks, emergency signage... that's what official AESA practicals look like at Global Crew.",
+            'practicals.eyebrow': '100% HANDS-ON TRAINING', 'practicals.title': "Your first destination isn't the classroom. It's an airline.",
+            'practicals.subtitle': "That's why our training goes far beyond meeting AESA's requirements. Every session is designed to build the skills, attitude and confidence airlines look for when hiring new Cabin Crew.",
             'practicals.c1': 'Fire fighting', 'practicals.c2': 'Water survival',
             'practicals.c3': 'Emergency signage', 'practicals.c4': 'Emergency equipment',
             'practicals.c5': 'Cabin procedures', 'practicals.c6': 'Aviation knowledge',
@@ -2129,26 +2546,25 @@
             'team.subtitle': 'Active professionals in the aviation industry, each specialised in a different part of your training.',
             'team.nabila.role': 'Nurse · Instructor', 'team.nabila.subject': 'Aviation medicine and first aid',
             'team.nabila.bio': 'Active nurse. Teaches students to administer oxygen, perform CPR and respond to any medical emergency on board.',
-            'team.manuel.role': 'Pilot · Instructor', 'team.manuel.subject': 'General aviation knowledge',
+            'team.manuel.role': 'Pilot at Ryanair · Instructor', 'team.manuel.subject': 'General aviation knowledge',
             'team.manuel.bio': 'Active pilot. Brings students closer to the reality of air navigation and how an aircraft works, from the flight deck.',
             'team.kike.role': 'Iberia Cabin Crew · School Director', 'team.kike.subject': 'Interview preparation and career guidance',
             'team.kike.bio': "Iberia Cabin Crew member. As Global Crew's director, he prepares every student individually for their interviews and supports them until they're flying.",
-            'team.david.role': 'Instructor', 'team.david.subject': 'Normal & Emergency Operations and Fire',
+            'team.david.role': 'Cabin Crew at Air Europa · Instructor', 'team.david.subject': 'Normal & Emergency Operations and Fire',
             'team.david.bio': 'Teaches students how to respond to any situation in the cabin, from normal operations to putting out a real fire.',
             'team.amparo.role': 'Air Nostrum Cabin Crew · Instructor', 'team.amparo.subject': 'Dangerous Goods',
             'team.amparo.bio': 'Active Cabin Crew member at Air Nostrum. Teaches how to identify and handle dangerous goods on board under AESA regulations.',
-            'team.alicia.role': 'Instructor', 'team.alicia.subject': 'CRM (Crew Resource Management)',
+            'team.alicia.role': 'Cabin Crew at Air Nostrum · Instructor', 'team.alicia.subject': 'CRM (Crew Resource Management)',
             'team.alicia.bio': 'Teaches how to work as a crew in the cabin: communication, leadership and joint decision-making in any situation.',
             'accred.eyebrow': 'CERTIFIED SCHOOL', 'accred.title': 'Training recognised by the air authorities.',
             'accred.body': 'Global Crew TCP Training is a Cabin Crew training centre authorised by AESA and the Spanish Ministry of Transport, Mobility and Urban Agenda to deliver official Cabin Crew courses under Regulation (EU) No 290/2012.',
             'accred.easa': 'EASA regulations',
-            'testi.channel': 'GLOBAL CREW TV · TESTIMONIALS CHANNEL',
-            'testi.q1': '"I joined knowing nothing about the industry and left with a contract in hand. The real practicals on the aircraft made the difference."',
-            'testi.a1': '— Student, Cabin Crew class',
-            'testi.q2': "\"The teachers are still flying, so everything they teach comes from the reality of a cabin, not just a book.\"",
-            'testi.a2': '— Student, Executive Cabin Crew',
-            'testi.q3': '"The support all the way to the interview was key. They prepared me individually until I got to fly."',
-            'testi.a3': '— Student, Cabin Crew class',
+            'blog.eyebrow': 'BLOG', 'blog.title': 'Tips, news and the real life of a Cabin Crew member.',
+            'blog.subtitle': 'School updates, upcoming intakes and everything that helps you get to know what this job is really like.',
+            'blog.filterNews': 'News', 'blog.filterLife': 'Cabin Crew Life',
+            'blog.filterCourse': 'Cabin Crew Course', 'blog.filterCuriosities': 'Curiosities',
+            'blog.loading': 'Loading articles...', 'blog.empty': 'The first blog posts are coming very soon.',
+            'blog.viewAll': 'View all articles',
             'faq.eyebrow': 'FREQUENTLY ASKED QUESTIONS', 'faq.title': 'What everyone asks us.',
             'faq.subtitle': "And if your question isn't here, message us on WhatsApp and we'll answer right away.",
             'faq.q1': 'What sets you apart from other Cabin Crew schools?',
@@ -2158,7 +2574,7 @@
             'faq.q3': 'Is there an age limit?',
             'faq.a3': "You need to be 18 to start the course. There's no maximum age: each airline has its own requirements, and we help you identify which ones best match your profile.",
             'faq.q4': 'Can I finance the course?',
-            'faq.a4': 'Yes, we offer financing over up to 12 months, interest-free. We discuss it with you at the info interview to fit your situation.',
+            'faq.a4': 'Yes, we offer financing over up to 12 months. We discuss it with you at the info interview to fit your situation.',
             'faq.q5': 'Do you really help find a job afterwards?',
             'faq.a5': 'Yes. It includes one-on-one, unlimited interview preparation with our director, an Iberia Cabin Crew member, plus ongoing career guidance until you start flying and access to real selection processes.',
             'faq.q6': "What's the difference between regular Cabin Crew and Executive Cabin Crew?",
@@ -2171,7 +2587,8 @@
             'contact.message': 'Message for the instructor',
             'contact.messagePh': "Tell us what you'd like to know about the course, dates or entry requirements...",
             'contact.submit': 'Send message', 'contact.cardTitle': 'Global Crew Valencia School',
-            'contact.whatsapp': 'Message us on WhatsApp', 'contact.hours': 'Monday to Friday, 9:00 AM – 6:00 PM',
+            'contact.whatsapp': 'Message us on WhatsApp', 'contact.hours': 'Monday to Friday, 9:00 AM – 3:00 PM',
+            'contact.visit': 'Visit the school by appointment',
             'footer.brandBio': 'Official AESA training for cabin crew attendants. Your calling, made a profession.',
             'footer.coursesTitle': 'Courses', 'footer.course1': 'Cabin Crew Attendant', 'footer.course2': 'Executive Cabin Crew',
             'footer.schoolTitle': 'School', 'footer.faq': 'FAQ', 'footer.contactTitle': 'Contact',
@@ -2233,8 +2650,14 @@
 
     const burger = document.getElementById('burgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+    burger.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        nav.classList.toggle('menu-open', mobileMenu.classList.contains('open'));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        nav.classList.remove('menu-open');
+    }));
 
     /* ===================== REVEAL ON SCROLL ===================== */
     const revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
@@ -2483,10 +2906,17 @@
             .then((res) => (res.ok ? res.json() : Promise.reject()))
             .then((data) => {
                 const withCity = (data.alumni || []).filter((a) => a.cityLat != null && a.cityLon != null);
-                const points = withCity.map((a) => ({
+                const alumniPoints = withCity.map((a) => ({
                     city: a.city, lon: a.cityLon, lat: a.cityLat, airline: a.airline,
                     color: airlineColor(a.airline)
                 }));
+                // Standalone points added straight from the admin panel — no
+                // alumni photo/testimonial required — show up on the same map.
+                const extraPoints = (data.mapPoints || []).map((p) => ({
+                    city: p.city, lon: p.cityLon, lat: p.cityLat, airline: p.label,
+                    color: p.color || airlineColor(p.label)
+                }));
+                const points = [...alumniPoints, ...extraPoints];
                 drawRoutesAndPins(points.length ? points : DEFAULT_POINTS.map((p) => ({ ...p, color: airlineColor(p.airline) })));
             })
             .catch(() => drawRoutesAndPins(DEFAULT_POINTS.map((p) => ({ ...p, color: airlineColor(p.airline) }))));
@@ -2555,28 +2985,30 @@
         ).join('');
         const alumniDots = alumniDotsWrap.querySelectorAll('button');
 
-        function resizeAlumniTrack() {
-            const active = alumniTrack.querySelector('.alumni-slide.active');
-            if (!active) return;
-            // .alumni-slide is absolutely positioned (for the crossfade), so it
-            // can't report its own natural content height directly — measure
-            // via a hidden static clone instead, then size the track to match.
-            const clone = active.cloneNode(true);
-            clone.style.position = 'static';
-            clone.style.opacity = '1';
-            clone.style.visibility = 'hidden';
-            clone.style.pointerEvents = 'none';
-            alumniTrack.appendChild(clone);
-            const h = clone.offsetHeight;
-            alumniTrack.removeChild(clone);
-            alumniTrack.style.minHeight = Math.max(h, 220) + 'px';
+        function fixAlumniTrackHeight() {
+            // .alumni-slide is absolutely positioned (for the crossfade), so the
+            // track can't get its height from content directly. Measure every
+            // slide once (via a hidden static clone) and lock the track to the
+            // TALLEST one, so switching between alumni with shorter/longer
+            // quotes never makes the page shift up or down.
+            let maxH = 0;
+            alumniSlides.forEach((slide) => {
+                const clone = slide.cloneNode(true);
+                clone.style.position = 'static';
+                clone.style.opacity = '1';
+                clone.style.visibility = 'hidden';
+                clone.style.pointerEvents = 'none';
+                alumniTrack.appendChild(clone);
+                maxH = Math.max(maxH, clone.offsetHeight);
+                alumniTrack.removeChild(clone);
+            });
+            alumniTrack.style.minHeight = Math.max(maxH, 220) + 'px';
         }
 
         function showAlumni(i) {
             alumniIndex = (i + alumniSlides.length) % alumniSlides.length;
             alumniSlides.forEach((s, idx) => s.classList.toggle('active', idx === alumniIndex));
             alumniDots.forEach((d, idx) => d.classList.toggle('active', idx === alumniIndex));
-            resizeAlumniTrack();
         }
 
         function resetAlumniAutoplay() {
@@ -2594,8 +3026,8 @@
         alumniCarousel.addEventListener('mouseenter', () => clearInterval(alumniTimer));
         alumniCarousel.addEventListener('mouseleave', resetAlumniAutoplay);
 
-        resizeAlumniTrack();
-        window.addEventListener('resize', resizeAlumniTrack);
+        fixAlumniTrackHeight();
+        window.addEventListener('resize', fixAlumniTrackHeight);
         resetAlumniAutoplay();
     }
 
@@ -2662,6 +3094,85 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeAlumniGallery();
         });
+    }
+
+    /* ===================== SEAT MAP GALLERY ===================== */
+    let seatmapGalleryBound = false;
+    function initSeatmapGallery() {
+        const seats = [...document.querySelectorAll('.seatmap-cabin .seat:not(.seat-empty)')];
+        const lightbox = document.getElementById('seatmapLightbox');
+        if (!seats.length || !lightbox) return;
+
+        const imgEl = document.getElementById('seatmapLightboxImg');
+        const seatEl = document.getElementById('seatmapLightboxSeat');
+        const capEl = document.getElementById('seatmapLightboxCap');
+        const closeBtn = document.getElementById('seatmapLightboxClose');
+        const prevBtn = document.getElementById('seatmapLightboxPrev');
+        const nextBtn = document.getElementById('seatmapLightboxNext');
+        let current = 0;
+
+        function render() {
+            const btn = seats[current];
+            const img = btn.querySelector('img');
+            imgEl.src = img.src;
+            imgEl.alt = img.alt;
+            seatEl.textContent = btn.querySelector('.seat-id').textContent;
+            capEl.textContent = btn.dataset.caption || img.alt;
+        }
+        function open(i) {
+            current = i;
+            render();
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function close() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function next() { current = (current + 1) % seats.length; render(); }
+        function prev() { current = (current - 1 + seats.length) % seats.length; render(); }
+
+        // The seat buttons themselves get re-created each time real data
+        // loads in, so it's safe (and necessary) to (re)bind these.
+        seats.forEach((btn, i) => btn.addEventListener('click', () => open(i)));
+
+        if (seatmapGalleryBound) return; // the lightbox controls below only need binding once
+        seatmapGalleryBound = true;
+        closeBtn.addEventListener('click', close);
+        nextBtn.addEventListener('click', next);
+        prevBtn.addEventListener('click', prev);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowRight') next();
+            if (e.key === 'ArrowLeft') prev();
+        });
+    }
+
+    // Fills in each seat's photo/caption from the server, then wires up the gallery.
+    function applySeatmapData(seatmap) {
+        if (!Array.isArray(seatmap)) return;
+        seatmap.forEach((s) => {
+            const btn = document.querySelector(`.seat[data-seat-id="${s.id}"]`);
+            if (!btn) return;
+            const img = btn.querySelector('.seat-photo');
+            const icon = btn.querySelector('.seat-empty-icon');
+            if (s.image) {
+                img.src = s.image;
+                img.alt = s.caption || '';
+                img.style.display = '';
+                if (icon) icon.style.display = 'none';
+                btn.classList.remove('seat-empty');
+                btn.dataset.caption = s.caption || '';
+            } else {
+                img.removeAttribute('src');
+                img.style.display = 'none';
+                if (icon) icon.style.display = '';
+                btn.classList.add('seat-empty');
+            }
+        });
+        initSeatmapGallery();
     }
 
     /* ===================== NEXT COURSE DATE (from Blob) ===================== */
@@ -2919,68 +3430,64 @@
 
             ctx.fillStyle = '#D6D2CD';
             ctx.font = '600 16px "IBM Plex Mono", monospace';
-            ctx.fillText(I18N[currentLang]['bp.passenger'], PAD, 210);
+            ctx.fillText(I18N[currentLang]['bp.passenger'], PAD, 208);
             ctx.fillStyle = '#F7F1EC';
-            let nameSize = 70;
+            let nameSize = 64;
             ctx.font = `700 ${nameSize}px "Space Grotesk", sans-serif`;
             while (ctx.measureText(name).width > (W - PAD * 2) && nameSize > 30) {
                 nameSize -= 2;
                 ctx.font = `700 ${nameSize}px "Space Grotesk", sans-serif`;
             }
-            ctx.fillText(name, PAD, 210 + nameSize * 0.95);
+            ctx.fillText(name, PAD, 208 + nameSize * 0.95);
 
             const originY = 356;
-            const destY = originY + 154;
-            const metaStartY = destY + 200;
-
-            // Plane illustration — big, to the right of the text column
-            // (fixed position, independent of the text layout below, so tweaking
-            // the text later never nudges the plane by accident)
-            if (bpPlaneIcon.complete && bpPlaneIcon.naturalWidth) {
-                const areaLeft = 480, areaRight = W - PAD;
-                const pw = Math.min(areaRight - areaLeft, 360);
-                const ph = pw * (bpPlaneIcon.naturalHeight / bpPlaneIcon.naturalWidth);
-                const px = areaLeft + (areaRight - areaLeft - pw) / 2;
-                const py = 295;
-                ctx.globalAlpha = 0.92;
-                ctx.drawImage(bpPlaneIcon, px, py, pw, ph);
-                ctx.globalAlpha = 1;
-            }
-
             ctx.fillStyle = '#D6D2CD';
-            ctx.font = '600 18px "IBM Plex Mono", monospace';
+            ctx.font = '600 16px "IBM Plex Mono", monospace';
             ctx.fillText(I18N[currentLang]['bp.origin'], PAD, originY);
             ctx.fillStyle = '#F7F1EC';
-            ctx.font = '700 42px "Space Grotesk", sans-serif';
-            ctx.fillText('VALENCIA (VLC)', PAD, originY + 52);
+            ctx.font = '700 36px "Space Grotesk", sans-serif';
+            ctx.fillText('VALENCIA (VLC)', PAD, originY + 46);
 
+            const destY = originY + 172;
             ctx.fillStyle = '#D6D2CD';
-            ctx.font = '600 18px "IBM Plex Mono", monospace';
+            ctx.font = '600 16px "IBM Plex Mono", monospace';
             ctx.fillText(I18N[currentLang]['bp.destination'], PAD, destY);
             ctx.fillStyle = '#F7F1EC';
-            ctx.font = '700 38px "Space Grotesk", sans-serif';
-            ctx.fillText(I18N[currentLang]['bp.destValue'], PAD, destY + 48);
+            ctx.font = '700 32px "Space Grotesk", sans-serif';
+            ctx.fillText(I18N[currentLang]['bp.destValue'], PAD, destY + 42);
 
             const metaRows = [
                 [[I18N[currentLang]['bp.flight'], flightNum], [I18N[currentLang]['bp.gate'], '07']],
                 [[I18N[currentLang]['bp.seat'], '1A'], [I18N[currentLang]['bp.intake'], formatMonthYear(bpCourseDate)]]
             ];
-            let metaY = metaStartY;
+            let metaY = destY + 112;
             metaRows.forEach((row) => {
                 let mx = PAD;
                 row.forEach(([label, value]) => {
                     ctx.fillStyle = '#D6D2CD';
-                    ctx.font = '600 18px "IBM Plex Mono", monospace';
+                    ctx.font = '600 16px "IBM Plex Mono", monospace';
                     ctx.fillText(label, mx, metaY);
                     ctx.fillStyle = '#F7F1EC';
-                    ctx.font = '700 36px "Space Grotesk", sans-serif';
-                    ctx.fillText(value, mx, metaY + 44);
+                    ctx.font = '700 30px "Space Grotesk", sans-serif';
+                    ctx.fillText(value, mx, metaY + 38);
                     mx += (W - PAD * 2) / 2;
                 });
-                metaY += 210;
+                metaY += 108;
             });
 
             const stubTop = PERF_Y + 26;
+
+            // Plane illustration, in the empty gap before the perforation
+            if (bpPlaneIcon.complete && bpPlaneIcon.naturalWidth) {
+                const gapTop = metaY - 108 + 60, gapBottom = PERF_Y - 10;
+                const pw = Math.min(W - PAD * 2, 320);
+                const ph = pw * (bpPlaneIcon.naturalHeight / bpPlaneIcon.naturalWidth);
+                const px = (W - pw) / 2;
+                const py = gapTop + (gapBottom - gapTop - ph) / 2;
+                ctx.globalAlpha = 0.92;
+                ctx.drawImage(bpPlaneIcon, px, Math.max(py, gapTop), pw, ph);
+                ctx.globalAlpha = 1;
+            }
 
             ctx.save();
             ctx.textAlign = 'center';
@@ -3068,10 +3575,32 @@
     const contactForm = document.getElementById('contactForm');
     const formNote = document.getElementById('formNote');
     const formSubmitBtn = contactForm ? contactForm.querySelector('.form-submit') : null;
+    const formLoadedAt = Date.now(); // used for the "submitted too fast to be human" check below
 
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            // Honeypot: a real visitor never sees or fills this field, so if it has
+            // a value the request came from a bot. Pretend it worked and stop there —
+            // no need to tip the bot off that it was caught.
+            const honeypot = contactForm.querySelector('#cf-hp');
+            if (honeypot && honeypot.value.trim() !== '') {
+                formNote.classList.remove('error');
+                formNote.classList.add('ok');
+                formNote.textContent = '¡Gracias! Tu mensaje se ha enviado. Un profesor de Global Crew te responderá muy pronto.';
+                contactForm.reset();
+                return;
+            }
+            // A human needs at least a couple of seconds to read the form and type
+            // something; near-instant submissions are almost always bots/scripts.
+            if (Date.now() - formLoadedAt < 2500) {
+                formNote.classList.remove('error');
+                formNote.classList.add('ok');
+                formNote.textContent = '¡Gracias! Tu mensaje se ha enviado. Un profesor de Global Crew te responderá muy pronto.';
+                contactForm.reset();
+                return;
+            }
 
             formSubmitBtn.disabled = true;
             formNote.classList.remove('ok', 'error');
@@ -3105,88 +3634,157 @@
         });
     }
 
-    /* ===================== FAQ ACCORDION ===================== */
-    document.querySelectorAll('.faq-item').forEach((item) => {
-        const question = item.querySelector('.faq-question');
-        const answer = item.querySelector('.faq-answer');
-        question.addEventListener('click', () => {
-            const isOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach((openItem) => {
-                if (openItem !== item) {
-                    openItem.classList.remove('open');
-                    openItem.querySelector('.faq-answer').style.maxHeight = null;
+    /* ===================== BLOG (homepage teaser, 3 latest real posts) ===================== */
+    (function initBlogTeaser() {
+        const grid = document.getElementById('blogGrid');
+        if (!grid) return;
+
+        const CATEGORY_LABEL_KEYS = { noticias: 'blog.filterNews', vida: 'blog.filterLife', curso: 'blog.filterCourse', curiosidades: 'blog.filterCuriosities' };
+
+        function formatDate(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (isNaN(d)) return '';
+            return d.toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        async function load() {
+            try {
+                const res = await fetch(`/api/blog?lang=${currentLang}`);
+                const data = await res.json();
+                const posts = (Array.isArray(data.posts) ? data.posts : []).slice(0, 1);
+
+                if (!posts.length) {
+                    grid.innerHTML = `<p class="blog-empty" data-i18n="blog.empty">Muy pronto, los primeros artículos del blog.</p>`;
+                    return;
                 }
-            });
-            if (isOpen) {
-                item.classList.remove('open');
-                answer.style.maxHeight = null;
-            } else {
-                item.classList.add('open');
-                answer.style.maxHeight = answer.scrollHeight + 'px';
+
+                grid.innerHTML = posts.map((p) => {
+                    const catKey = CATEGORY_LABEL_KEYS[p.category];
+                    const catLabel = catKey ? I18N[currentLang][catKey] : (p.category || '');
+                    return `
+                        <a class="blog-card" href="blog-post.html?slug=${encodeURIComponent(p.slug)}&lang=${currentLang}">
+                            ${p.image ? `<div class="blog-card-img"><img src="${p.image}" alt="${(p.title || '').replace(/"/g, '&quot;')}" loading="lazy"></div>` : ''}
+                            <span class="blog-card-tag">${catLabel}</span>
+                            <h3>${p.title || ''}</h3>
+                            <p class="blog-card-excerpt">${p.text || ''}</p>
+                        </a>
+                    `;
+                }).join('');
+            } catch (err) {
+                grid.innerHTML = `<p class="blog-empty" data-i18n="blog.empty">Muy pronto, los primeros artículos del blog.</p>`;
             }
+        }
+
+        load();
+        // Re-render in the new language if the person switches ES/EN after this loads.
+        document.querySelectorAll('.lang-toggle, #langToggle').forEach((el) => {
+            el.addEventListener('click', () => setTimeout(load, 0));
         });
-    });
+    })();
 
-    /* ===================== TESTIMONIALS CAROUSEL (IFE style) ===================== */
-    const TESTI_INTERVAL_MS = 6000;
-    let testis = [];
-    let testiDots = [];
-    let testiIndex = 0;
-    let testiAutoplay = null;
-    let scrubStart = performance.now();
-    const testiDotsWrap = document.getElementById('testiDots');
-    const ifeScrubFill = document.getElementById('ifeScrubFill');
-
-    function restartScrub() { scrubStart = performance.now(); }
-
-    function showTesti(i) {
-        testis.forEach((t, idx) => t.classList.toggle('active', idx === i));
-        testiDots.forEach((d, idx) => d.classList.toggle('active', idx === i));
-        testiIndex = i;
-    }
-
-    function testiHTML(t) {
-        return `<div class="testi">
-    <p>"${t.quote}"</p>
-    <div class="who">— ${t.name}</div>
-  </div>`;
-    }
-
-    function initTestisCarousel() {
-        const testiTrack = document.getElementById('testiTrack');
-        testis = [...testiTrack.querySelectorAll('.testi')];
-        if (testis.length) testis[0].classList.add('active');
-        testiIndex = 0;
-
-        testiDotsWrap.innerHTML = testis.map((_, i) => `<button data-i="${i}" class="${i===0?'active':''}"></button>`).join('');
-        testiDots = [...testiDotsWrap.querySelectorAll('button')];
-        testiDots.forEach(d => d.addEventListener('click', () => {
-            showTesti(parseInt(d.dataset.i));
-            restartScrub();
-        }));
-
-        clearInterval(testiAutoplay);
-        if (testis.length > 1) {
-            testiAutoplay = setInterval(() => {
-                showTesti((testiIndex + 1) % testis.length);
-                restartScrub();
-            }, TESTI_INTERVAL_MS);
-        }
-        restartScrub();
-    }
-
-    function tickScrub(now) {
-        if (ifeScrubFill) {
-            const pct = Math.min(((now - scrubStart) / TESTI_INTERVAL_MS) * 100, 100);
-            ifeScrubFill.style.width = pct + '%';
-        }
-        requestAnimationFrame(tickScrub);
-    }
-    requestAnimationFrame(tickScrub);
-
-    initTestisCarousel();
+    /* ===================== FAQ ACCORDION ===================== */
+    /* Native <details>/<summary> now handles open/close and the exclusive
+       group behavior (via the shared name="faq-group" attribute) — no JS
+       needed, which also means the FAQ keeps working even if something
+       else on the page throws a JS error. */
 
     /* ===================== ONE COMBINED FETCH FOR ALL BLOB DATA ===================== */
+    function applyFaqData(faq, lang) {
+        if (!Array.isArray(faq) || !faq.length) return;
+        const list = document.getElementById('faqList');
+        if (!list) return;
+        list.innerHTML = faq.map((f) => {
+            const q = lang === 'en' ? (f.questionEn || f.questionEs) : f.questionEs;
+            const a = lang === 'en' ? (f.answerEn || f.answerEs) : f.answerEs;
+            return `
+                <details class="faq-item reveal is-visible" name="faq-group">
+                    <summary class="faq-question">
+                        <span>${q || ''}</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24"><use href="#icon-plane"/></svg>
+                    </summary>
+                    <div class="faq-answer"><p>${a || ''}</p></div>
+                </details>
+            `;
+        }).join('');
+    }
+
+    function applyTeamData(team, lang) {
+        if (!Array.isArray(team) || !team.length) return;
+        const grid = document.getElementById('teamGrid');
+        if (!grid) return;
+        grid.innerHTML = team.map((t, i) => {
+            const role = lang === 'en' ? (t.roleEn || t.roleEs) : t.roleEs;
+            const subject = lang === 'en' ? (t.subjectEn || t.subjectEs) : t.subjectEs;
+            const bio = lang === 'en' ? (t.bioEn || t.bioEs) : t.bioEs;
+            return `
+                <div class="crew-card reveal is-visible" style="transition-delay:${(i * 0.08).toFixed(2)}s">
+                    <img class="crew-photo" src="${t.photo || ''}" alt="${(t.name || '').replace(/"/g, '&quot;')}" loading="lazy">
+                    <h4>${t.name || ''}</h4>
+                    <div class="role">${role || ''}</div>
+                    <span class="crew-subject">${subject || ''}</span>
+                    <p class="crew-bio">${bio || ''}</p>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function applyHeroData(hero, lang) {
+        if (!hero) return;
+        const before = lang === 'en' ? (hero.beforeEn || hero.beforeEs) : hero.beforeEs;
+        const highlight = lang === 'en' ? (hero.highlightEn || hero.highlightEs) : hero.highlightEs;
+        const after = lang === 'en' ? (hero.afterEn || hero.afterEs) : hero.afterEs;
+        const lede = lang === 'en' ? (hero.ledeEn || hero.ledeEs) : hero.ledeEs;
+        const titleEl = document.getElementById('heroTitle');
+        const ledeEl = document.getElementById('heroLede');
+        if (titleEl && highlight) titleEl.innerHTML = `${before || ''} <em>${highlight}</em>${after || ''}`;
+        if (ledeEl && lede) ledeEl.textContent = lede;
+    }
+
+    let currentSeasonTheme = null;
+    function applySeasonTheme(theme) {
+        if (theme === currentSeasonTheme) return; // avoid rebuilding on every lang toggle
+        currentSeasonTheme = theme;
+        const container = document.getElementById('seasonEffect');
+        if (!container) return;
+        container.innerHTML = '';
+        if (theme !== 'christmas' && theme !== 'halloween') return;
+
+        // Static corner decorations — parked at the edges so they never sit
+        // over the text/nav (the nav bar's own background covers the top
+        // corners, so these just peek out below/around it).
+        const corners = theme === 'christmas'
+            ? [
+                { emoji: '🎄', pos: 'bottom-left' },
+                { emoji: '🎅', pos: 'top-right' },
+            ]
+            : [
+                { emoji: '🕸️', pos: 'top-left' },
+                { emoji: '🕸️', pos: 'top-right' },
+                { emoji: '🎃', pos: 'bottom-right' },
+            ];
+        corners.forEach((c) => {
+            const el = document.createElement('span');
+            el.className = `season-corner season-corner-${c.pos}`;
+            el.textContent = c.emoji;
+            container.appendChild(el);
+        });
+
+        // Falling particles drifting down over everything.
+        const symbols = theme === 'christmas' ? ['❄️', '❅', '❆'] : ['🦇', '🎃', '🕸️'];
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+            const span = document.createElement('span');
+            span.className = 'season-particle';
+            span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+            span.style.animationDuration = (9 + Math.random() * 10) + 's';
+            span.style.animationDelay = (Math.random() * -18) + 's';
+            container.appendChild(span);
+        }
+    }
+
     async function loadHomeDataFromBlob(lang) {
         const alumniTrack = document.getElementById('alumniTrack');
         const courseEl = document.getElementById('nextCourseDate');
@@ -3200,21 +3798,24 @@
                 alumniTrack.innerHTML = data.alumni.map(alumniSlideHTML).join('');
                 alumniGalleryData = data.alumni;
             }
-            if (data.testimonials && data.testimonials.length) {
-                document.getElementById('testiTrack').innerHTML = data.testimonials.map(testiHTML).join('');
-            }
             if (data.nextCourseText) {
                 bpCourseDate = data.nextCourseText;
-                const safe = data.nextCourseText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>');
-                if (courseEl) courseEl.innerHTML = safe;
+                if (courseEl) courseEl.innerHTML = highlightStars(data.nextCourseText);
                 const cardEl = document.getElementById('nextCourseCardDate');
-                if (cardEl) cardEl.innerHTML = safe;
+                if (cardEl) cardEl.innerHTML = highlightStars(data.nextCourseText);
             }
+            if (data.seatmap) {
+                applySeatmapData(data.seatmap);
+            }
+            if (data.faq) applyFaqData(data.faq, lang || 'es');
+            if (data.team) applyTeamData(data.team, lang || 'es');
+            if (data.hero) applyHeroData(data.hero, lang || 'es');
+            applySeasonTheme(data.theme || 'none');
         } catch (err) {
             // No API available (e.g. hosted outside Vercel) — keep the built-in examples already in the HTML.
+            initSeatmapGallery();
         } finally {
             initAlumniCarousel();
-            initTestisCarousel();
             if (!alumniGalleryData.length) alumniGalleryData = buildAlumniFallbackFromDOM();
             alumniGalleryShown = ALUMNI_GALLERY_BATCH;
             renderAlumniGallery();
@@ -3226,6 +3827,132 @@
     function reRenderAlumniAndTestimonials() {
         loadHomeDataFromBlob(currentLang);
     }
+</script><div id="seasonEffect" aria-hidden="true"></div>
+
+<div id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
+    <div class="cookie-banner-inner">
+        <p class="cookie-banner-text">
+            Usamos cookies propias (necesarias para que la web funcione) y de terceros (Google Analytics, para saber cuánta gente nos visita) tal como se explica en nuestra <a href="cookies.html">Política de Cookies</a>. Puedes aceptarlas todas, rechazar las que no son necesarias, o elegir cuáles quieres.
+        </p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn cookie-btn-settings" id="cookieOpenSettings">Configurar</button>
+            <button type="button" class="cookie-btn cookie-btn-reject" id="cookieRejectAll">Rechazar todas</button>
+            <button type="button" class="cookie-btn cookie-btn-accept" id="cookieAcceptAll">Aceptar todas</button>
+        </div>
+    </div>
+</div>
+
+<div id="cookieSettings">
+    <div class="cookie-settings-card">
+        <h3>Preferencias de cookies</h3>
+        <p>Puedes activar o desactivar cada tipo de cookie. Las necesarias no se pueden desactivar porque la web no funcionaría sin ellas. Más detalles en la <a href="cookies.html" style="color:var(--coral);">Política de Cookies</a>.</p>
+
+        <div class="cookie-category">
+            <div class="cookie-category-info">
+                <h4>Necesarias</h4>
+                <p>Recuerdan tu idioma y, si eres del equipo, tu sesión al entrar al panel. Siempre activas.</p>
+            </div>
+            <label class="cookie-switch">
+                <input type="checkbox" checked disabled>
+                <span class="cookie-switch-track"></span>
+            </label>
+        </div>
+
+        <div class="cookie-category">
+            <div class="cookie-category-info">
+                <h4>Analíticas (Google Analytics)</h4>
+                <p>Nos ayudan a saber cuánta gente visita la web y qué páginas ven, de forma anónima/agregada.</p>
+            </div>
+            <label class="cookie-switch">
+                <input type="checkbox" id="cookieAnalyticsToggle">
+                <span class="cookie-switch-track"></span>
+            </label>
+        </div>
+
+        <div class="cookie-settings-actions">
+            <button type="button" class="btn" style="background:var(--sky);color:var(--ink);border-radius:100px;padding:12px 22px;font-family:var(--ff-display);font-weight:600;" id="cookieSettingsClose">Cancelar</button>
+            <button type="button" class="cookie-btn cookie-btn-accept" id="cookieSettingsSave">Guardar preferencias</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        var STORAGE_KEY = 'gc_cookie_consent'; // { analytics: true|false, ts: <timestamp> }
+
+        function loadGA() {
+            if (window.__gaLoaded || !window.__gaMeasurementId) return;
+            window.__gaLoaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.__gaMeasurementId;
+            document.head.appendChild(s);
+            gtag('js', new Date());
+            gtag('config', window.__gaMeasurementId);
+        }
+
+        function getConsent() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+        }
+        function saveConsent(analytics) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ analytics: analytics, ts: Date.now() }));
+        }
+
+        var banner = document.getElementById('cookieBanner');
+        var settings = document.getElementById('cookieSettings');
+        var analyticsToggle = document.getElementById('cookieAnalyticsToggle');
+
+        function applyConsent(consent) {
+            if (consent && consent.analytics) loadGA();
+        }
+
+        function showBanner() { banner.classList.add('open'); }
+        function hideBanner() { banner.classList.remove('open'); }
+        function openSettings() {
+            var current = getConsent();
+            analyticsToggle.checked = !!(current && current.analytics);
+            settings.classList.add('open');
+        }
+        function closeSettings() { settings.classList.remove('open'); }
+
+        document.getElementById('cookieAcceptAll').addEventListener('click', function() {
+            saveConsent(true);
+            applyConsent({ analytics: true });
+            hideBanner();
+        });
+        document.getElementById('cookieRejectAll').addEventListener('click', function() {
+            saveConsent(false);
+            hideBanner();
+        });
+        document.getElementById('cookieOpenSettings').addEventListener('click', openSettings);
+        document.getElementById('cookieSettingsClose').addEventListener('click', closeSettings);
+        document.getElementById('cookieSettingsSave').addEventListener('click', function() {
+            var analytics = analyticsToggle.checked;
+            saveConsent(analytics);
+            applyConsent({ analytics: analytics });
+            closeSettings();
+            hideBanner();
+        });
+        settings.addEventListener('click', function(e) { if (e.target === settings) closeSettings(); });
+
+        // A small "Configuración de cookies" link (added in the footer of each
+        // page) lets people change their mind after the fact.
+        document.querySelectorAll('.cookie-settings-link').forEach(function(el) {
+            el.addEventListener('click', function(e) { e.preventDefault(); openSettings(); });
+        });
+
+        var existing = getConsent();
+        if (existing) {
+            applyConsent(existing);
+        } else {
+            showBanner();
+        }
+
+        if (window.location.hash === '#cookie-settings') {
+            openSettings();
+        }
+    })();
 </script>
+
 </body>
 </html>
